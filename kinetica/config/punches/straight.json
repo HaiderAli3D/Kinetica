@@ -1,0 +1,113 @@
+{
+ "name": "straight",
+ "notes": "A scripted punch for the reference runner: torques and holds against time",
+ "start_pose": [
+  0.0,
+  0.0,
+  0.0,
+  2.1
+ ],
+ "end_pose": null,
+ "target": "firm_bag_5cm",
+ "target_pose": {
+  "pos": [
+   0.0,
+   0.48,
+   -0.15
+  ],
+  "normal": [
+   0.0,
+   -1.0,
+   0.0
+  ]
+ },
+ "t_max": 0.6,
+ "phases": [
+  {
+   "name": "drive",
+   "start": {
+    "type": "time",
+    "t": 0.0
+   },
+   "actions": {
+    "pitch": {
+     "mode": "torque",
+     "value": 50.0,
+     "kp": 3000.0,
+     "kd": 30.0
+    },
+    "abduction": {
+     "mode": "hold",
+     "value": 0.0,
+     "kp": 3000.0,
+     "kd": 30.0
+    },
+    "rotation": {
+     "mode": "hold",
+     "value": 0.0,
+     "kp": 3000.0,
+     "kd": 30.0
+    },
+    "elbow": {
+     "mode": "hold",
+     "value": 0.0,
+     "kp": 3000.0,
+     "kd": 30.0
+    }
+   }
+  },
+  {
+   "name": "elbow_drive",
+   "start": {
+    "type": "after",
+    "phase": "drive",
+    "delay": 0.05
+   },
+   "actions": {
+    "elbow": {
+     "mode": "torque",
+     "value": -50.0,
+     "kp": 3000.0,
+     "kd": 30.0
+    }
+   }
+  },
+  {
+   "name": "brake",
+   "start": {
+    "type": "any",
+    "of": [
+     {
+      "type": "contact"
+     },
+     {
+      "type": "angle",
+      "joint": "pitch",
+      "value": 0.7,
+      "dir": 1
+     },
+     {
+      "type": "angle",
+      "joint": "elbow",
+      "value": 1.05,
+      "dir": -1
+     }
+    ]
+   },
+   "actions": {
+    "pitch": {
+     "mode": "brake",
+     "value": 0.0,
+     "kp": 3000.0,
+     "kd": 30.0
+    },
+    "elbow": {
+     "mode": "brake",
+     "value": 0.0,
+     "kp": 3000.0,
+     "kd": 30.0
+    }
+   }
+  }
+ ]
+}

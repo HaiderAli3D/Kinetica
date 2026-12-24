@@ -1,0 +1,21 @@
+{
+ "note": "Torque against speed at the motor's nominal voltage. Made up",
+ "speed_rad_s": [
+  22.0,
+  26.0,
+  30.0,
+  33.0,
+  35.5,
+  37.0,
+  38.0
+ ],
+ "torque_nm": [
+  50.0,
+  40.0,
+  27.0,
+  17.0,
+  9.0,
+  4.0,
+  0.0
+ ]
+}

@@ -1,0 +1,122 @@
+/* The tabs' views: what stands between the menu and the last hit. Each is laid over the whole of #view */
+#view { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.view { position: absolute; inset: 0; min-width: 0; min-height: 0; }
+.slot { position: relative; min-width: 0; min-height: 0; overflow: hidden; height: 100%; }
+.view-main { display: grid; grid-template-rows: minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr); }
+
+/* Motors */
+.mcards { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 1px; background: var(--line); }
+@container pane (max-width: 43rem) { .mcards { grid-template-columns: 1fr; grid-template-rows: repeat(4, minmax(calc(var(--u) * 27), 1fr)); overflow: hidden auto; } }
+.cardbox { --w0: 34; --h0: 38; --lo: .8; --hi: 1.5; background: var(--panel); }
+.mcard { display: flex; flex-direction: column; padding: calc(var(--u) * 1) calc(var(--u) * 1.2) calc(var(--u) * 0.6); }
+.mcard > header { display: flex; align-items: center; justify-content: space-between; height: calc(var(--u) * 2.2); flex: none; }
+.mcard > header b { font-size: max(11px, calc(var(--u) * 1.7)); font-weight: 600; }
+/* both limits of a motor: now, and at the most of the last hit */
+.shares { flex: none; display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 0 calc(var(--u) * 1.3); align-items: baseline; font-size: max(11px, calc(var(--u) * 1.3)); white-space: nowrap; }
+.shares > * { text-align: right; }
+.shares .of { color: var(--ink-2); line-height: 1.3; }
+.shares .two { grid-column: 3 / -1; }
+.shares .now { grid-column: 3; }
+.shares > :nth-child(4n) { text-align: left; }
+.shares > span:not(.of) { color: var(--ink-2); }
+.shares > span > b { color: var(--ink); font-weight: 600; }
+.shares .share { font-size: calc(var(--u) * 3.3); line-height: 1.15; font-weight: 600; min-width: 2.8ch; }
+.shares .unit, .vals .unit { margin-left: calc(var(--u) * 0.3); }
+.vals { flex: none; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 calc(var(--u) * 1); margin-top: calc(var(--u) * 0.4); color: var(--ink-2); font-size: max(11px, calc(var(--u) * 1.3)); line-height: 1.45; white-space: nowrap; }
+.vals b { color: var(--ink); font-weight: 600; }
+.torque { position: relative; flex: 1; min-height: calc(var(--u) * 9); margin-top: calc(var(--u) * 0.5); }
+.torque canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.row.angle { padding: 0; }
+.row.angle label .sw { margin-right: 0; }
+
+/* A figure across the top of a view: the answer to what the tab is opened for */
+.withhead { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.withhead > .split { flex: 1; height: auto; min-height: 0; }
+.headbox { container: head / inline-size; flex: none; border-bottom: 1px solid var(--line); background: var(--panel); }
+.headbox > * { --u: clamp(.9rem, 100cqi / var(--w0, 92), 1.35rem); font-size: max(11px, calc(var(--u) * 1.4)); }
+.seg.wide { display: flex; }
+.seg.wide button { flex: 1 1 auto; min-width: 0; padding: 0 1px; }
+.btn.big { height: calc(var(--u) * 4.4); font-size: max(11px, calc(var(--u) * 1.8)); width: 100%; }
+
+/* Power */
+.powerbar { --w0: 104; position: relative; display: grid; gap: calc(var(--u) * 0.5); padding: calc(var(--u) * 1) calc(var(--u) * 1.6) calc(var(--u) * 0.9); }
+.flow { display: grid; grid-template-columns: calc(var(--u) * 12) calc(var(--u) * 11) minmax(0, 1fr); align-items: center; height: calc(var(--u) * 3.4); white-space: nowrap; }
+.flow .what { color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; }
+.flow > b { font-size: calc(var(--u) * 2.9); line-height: 1; font-weight: 600; }
+.flow > b .unit { font-size: .5em; margin-left: .3em; }
+.flow > u { display: flex; height: calc(var(--u) * 2); border-radius: calc(var(--u) * 0.4); background: #0c0f12; box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; text-decoration: none; }
+.flow > u i { display: block; height: 100%; flex: none; }
+.marks { position: absolute; left: calc(var(--u) * 24.6); right: calc(var(--u) * 1.6); top: calc(var(--u) * 0.7); pointer-events: none; }
+.marks .mark { position: absolute; top: 0; height: calc(var(--u) * (9.2 + 1.9 * var(--row))); border-left: 2px solid var(--ink); }
+/* a name covers the lines it lies over */
+.marks .mark > span { position: absolute; z-index: 1; bottom: calc(var(--u) * -0.3); left: calc(var(--u) * 0.2); padding: 0 calc(var(--u) * 0.4); background: var(--panel); font-size: max(11px, calc(var(--u) * 1.3)); line-height: calc(var(--u) * 1.8); white-space: nowrap; }
+.marks .mark.left > span { left: auto; right: calc(var(--u) * 0.4); }
+.marks .free { position: absolute; right: calc(var(--u) * 1); top: calc(var(--u) * 1.4); color: var(--ink-3); }
+.under { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: calc(var(--u) * 2); margin-top: calc(var(--u) * (0.4 + 1.9 * var(--rows, 0))); white-space: nowrap; }
+.stops > span:first-child { color: var(--ink-2); margin-right: calc(var(--u) * 0.8); }
+.stops b { font-weight: 600; font-size: max(11px, calc(var(--u) * 1.8)); }
+.legend4 { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 calc(var(--u) * 1.6); color: var(--ink-2); font-size: max(11px, calc(var(--u) * 1.3)); }
+.legend4 .sw { margin-right: calc(var(--u) * 0.5); }
+.legend4 b { color: var(--ink); font-weight: 600; margin-left: calc(var(--u) * 0.5); }
+
+/* Heat */
+.view .motors { grid-template-columns: 1fr 1fr; }
+.headline { --w0: 62; display: grid; grid-template-columns: 1.3fr .85fr 1.15fr; gap: calc(var(--u) * 1.4); padding: calc(var(--u) * 1) calc(var(--u) * 1.6) calc(var(--u) * 1.1); white-space: nowrap; }
+.fig { display: grid; align-content: start; min-width: 0; }
+.fig > span:first-child, .fig .why { color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; }
+.fig > b { font-size: calc(var(--u) * 2.5); line-height: calc(var(--u) * 4.4); font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+.fig > b.answer { font-size: calc(var(--u) * 4.2); letter-spacing: -.01em; }
+@container head (max-width: 44rem) { .headline .fig > b.answer { font-size: calc(var(--u) * 2.7); } }
+.fig > b.hot { color: #ff6f66; }
+.heatside.flat { padding-top: calc(var(--u) * 0.8); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 0.6); }
+.progress { display: block; height: calc(var(--u) * 0.6); border-radius: calc(var(--u) * 0.3); background: var(--line-2); overflow: hidden; text-decoration: none; }
+.progress i { display: block; height: 100%; background: var(--act); transition: width .2s; }
+.menu h4 b { color: var(--ink); font-weight: 600; font-size: max(11px, calc(var(--u) * 1.6)); }
+.btn.cool svg { width: calc(var(--u) * 2.2); height: calc(var(--u) * 2.2); }
+.btn.cool.done { animation: chill .7s var(--ease); }
+#stage.bigtags .tag:not(.padtag) { font-size: max(12px, calc(var(--u) * 1.7)); height: calc(var(--u) * 3.3); border-radius: calc(var(--u) * 1.7); padding: 0 calc(var(--u) * 1.2); }
+#stage.bigtags .tag:not(.padtag) .t { display: inline; font-weight: 600; font-size: max(13px, calc(var(--u) * 2)); color: var(--ink); }
+#stage.bigtags .chill { display: none; }                      /* the menu has it, large */
+
+/* Hits */
+.hitsmenu { padding-bottom: 0; }
+.hitsmenu > .hitlist { flex: 1; margin: 0 calc(var(--u) * -1.3); }
+.hitsview .plot .legend { gap: calc(var(--u) * 0.5); }
+.hitsview .plot .key { gap: calc(var(--u) * 0.3); }
+.hitsmenu .hitlist th:first-child { width: calc(var(--u) * 3); }
+.hitsmenu .hitlist th:nth-child(3) { width: calc(var(--u) * 4.6); }
+.hitsmenu .hitlist th:nth-child(4) { width: calc(var(--u) * 3.6); }
+.hitsmenu .hitlist th:nth-child(5) { width: calc(var(--u) * 4.4); }
+.hitsmenu .hitlist :is(th, td):nth-child(n+3) { padding-left: calc(var(--u) * 0.3); }
+.hitsmenu > .field, .setupmenu > .field { width: 100%; }
+.hitsview .plots { grid-template-columns: 1fr 1fr; }
+@container pane (max-width: 40rem) { .hitsview .plots { grid-template-columns: 1fr; } }
+@container pane (min-width: 80rem) and (min-width: 600px) { .hitsview .plots { grid-template-columns: 1fr 1fr 1fr; } }
+/* two beside each other and one left over: that one takes the row */
+@container pane (max-width: 80rem) or (max-width: 600px) { .hitsview .plots > .plot:last-child:nth-child(2n) { grid-column: 1 / -1; } }
+.hitsview .plots:not(.sized) { grid-auto-rows: minmax(calc(var(--u) * 13), 1fr); }
+.hitsview .plots > .plot:first-child { grid-column: 1 / -1; grid-row: span 2; }
+
+/* Setup */
+.setupmenu > .glist { flex: 1 1 calc(var(--u) * 16); min-height: calc(var(--u) * 11); margin: 0 calc(var(--u) * -0.8); padding: 0; }
+.setupmenu > .seg { display: flex; }
+.setupmenu > .seg button { flex: 1; }
+.setupmenu .pair .btn { padding: 0; }
+.effects { overflow: hidden auto; }
+.effect { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: calc(var(--u) * 0.6); padding: calc(var(--u) * 1) calc(var(--u) * 1.6); }
+.byfist { padding: 0 calc(var(--u) * 1.6) calc(var(--u) * 1.2); display: grid; gap: calc(var(--u) * 0.7); justify-items: start; }
+.byfist table { width: 100%; }
+.byfist td:not(.l), .byfist th:not(.l) { text-align: right; white-space: nowrap; }
+.byfist td b { font-weight: 600; }
+.byfist td small { display: inline-block; min-width: 3.6em; font-size: inherit; color: var(--ink-2); }
+.byfist td small:empty { display: none; }
+.effect .what { color: var(--ink-2); }
+.effect .what:empty { display: none; }
+.before { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: calc(var(--u) * 0.2) calc(var(--u) * 1.4); align-items: baseline; white-space: nowrap; }
+.before > span:not(.now) { color: var(--ink-2); }
+.before b { font-size: max(11px, calc(var(--u) * 2)); font-weight: 600; }
+.before > b { color: var(--ink-2); font-weight: 400; }
+.before .now { display: flex; justify-content: space-between; gap: calc(var(--u) * 1); }
+.before.one > :nth-child(-n+2) { display: none; }
+@container pane (max-width: 34rem) { .before { grid-template-columns: minmax(0, 1fr); row-gap: 0; } .before b { font-size: max(11px, calc(var(--u) * 1.7)); } }

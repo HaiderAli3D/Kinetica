@@ -1,0 +1,10 @@
+__pycache__/
+.pytest_cache/
+*.exe
+*.o
+*.dll
+*.so
+kinetica/user/
+kinetica/hits/
+kinetica/engine/_build/
+MUJOCO_LOG.TXT

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kinetica (SIMULATED)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/icon.png">
+<link rel="stylesheet" href="vendor/uplot/uPlot.min.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/stage.css">
+<link rel="stylesheet" href="css/panels.css">
+<link rel="stylesheet" href="css/drawer.css">
+<link rel="stylesheet" href="css/views.css">
+<script type="importmap">
+{"imports": {"three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/examples/jsm/", "uplot": "./vendor/uplot/uPlot.esm.js"}}
+</script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<div id="app">
+  <header id="top"></header>
+  <aside id="left" aria-label="Menu"></aside>
+  <main id="view">
+    <section id="stage" aria-label="Arm">
+      <canvas id="gl"></canvas>
+      <svg id="lines" aria-hidden="true"></svg>
+      <div id="overlay"></div>
+      <div id="hud"></div>
+    </section>
+  </main>
+  <aside id="side" aria-label="Last hit"></aside>
+</div>
+</body>
+</html>

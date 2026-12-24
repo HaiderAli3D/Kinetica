@@ -1,0 +1,96 @@
+# Named parameter presets. Each has a label, a note and a "set" table of key = value.
+# A "*" in a key stands for each of the four joints.
+
+[real_supply]
+label = "Real supply"
+note = "The supply with its current limit, sag and overload, the regen clamp, and the heat thresholds"
+[real_supply.set]
+"supply.ideal" = false
+"control.heat_cutoff" = true
+
+[linear_motor]
+label = "Linear motor"
+note = "A straight-line torque curve without saturation"
+[linear_motor.set]
+"motor.*.curve" = "linear"
+"motor.*.saturation" = false
+
+[no_losses]
+label = "No gearbox losses"
+note = "Gearboxes without losses or friction"
+[no_losses.set]
+"gearbox.*.eta_drive" = 1.0
+"gearbox.*.eta_back" = 1.0
+"gearbox.*.friction_coulomb" = 0.0
+"gearbox.*.friction_viscous" = 0.0
+
+[first_run]
+label = "First-run torque limits"
+note = "A quarter of the motors' torque on every joint, for a first try"
+[first_run.set]
+"limits.*.torque" = 12.0
+
+[weak_cooling]
+label = "Weak cooling"
+note = "Motors on plastic mounts: the case gives its heat to the air slowly"
+[weak_cooling.set]
+"thermal.*.g_ca" = 0.4
+
+[ideal_control]
+label = "Ideal control"
+note = "Reference runner only: no controller rates or delays"
+[ideal_control.set]
+"control.ideal" = true
+"control.hold_feedforward" = false
+
+# What is seldom known well. The named punches are worked out for the arm as it is, so with any of these they keep their form.
+[rotor_light]
+label = "Rotor inertia 0.002"
+note = "Half the assumed rotor inertia, kg.m2 at the output, on every motor"
+[rotor_light.set]
+"motor.*.rotor_inertia" = 0.002
+
+[rotor_heavy]
+label = "Rotor inertia 0.008"
+note = "Twice the assumed rotor inertia on every motor"
+[rotor_heavy.set]
+"motor.*.rotor_inertia" = 0.008
+
+[rotor_heaviest]
+label = "Rotor inertia 0.016"
+note = "Four times the assumed rotor inertia on every motor"
+[rotor_heaviest.set]
+"motor.*.rotor_inertia" = 0.016
+
+[infill]
+label = "Printed with infill"
+note = "Every moving body a tenth lighter, as if printed with infill instead of solid"
+[infill.set]
+"body.pitch.mass" = 1.152
+"body.pitch.ixx" = 0.00123011
+"body.pitch.iyy" = 0.00223601
+"body.pitch.izz" = 0.00185157
+"body.pitch.ixy" = 5.38498e-05
+"body.pitch.ixz" = 0
+"body.pitch.iyz" = 0
+"body.abduction.mass" = 1.26
+"body.abduction.ixx" = 0.00336742
+"body.abduction.iyy" = 0.00329473
+"body.abduction.izz" = 0.00178924
+"body.abduction.ixy" = 0
+"body.abduction.ixz" = 0
+"body.abduction.iyz" = -0.000512641
+"body.rotation.mass" = 1.323
+"body.rotation.ixx" = 0.00616512
+"body.rotation.iyy" = 0.00577849
+"body.rotation.izz" = 0.00128753
+"body.rotation.ixy" = 0
+"body.rotation.ixz" = 0
+"body.rotation.iyz" = 0
+"body.elbow.mass" = 0.261
+"body.elbow.ixx" = 0.00163606
+"body.elbow.iyy" = 0.00170498
+"body.elbow.izz" = 0.000154872
+"body.elbow.ixy" = 0
+"body.elbow.ixz" = -0.000335624
+"body.elbow.iyz" = 0

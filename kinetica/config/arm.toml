@@ -1,0 +1,477 @@
+# Kinetica's parameters. Every physical input of the simulation lives here. The arm, its motors and its supply are made up.
+#
+# Entry form:  name = { v = value, u = "unit", s = "source", l = "label", n = "note", min = .., max = .. }
+#   v          the value: a number, true or false, or a text from the choices
+#   u          its unit. SI: m, kg, s, rad, N.m, V, A, W, J, degC
+#   s          where it comes from: spec, manual, supplier, cad or assumed. Here all are assumed: put your own arm's numbers in and say so
+#   low, high  where the true value may lie, for what is not known well
+# Tables named <group>.default are copied to the four joints; a table <group>.<joint> overrides single entries.
+# [body.*] and the fists are filled in by python -m kinetica.tools.placeholders.
+
+[sim]
+dt = { v = 5e-05, u = "s", s = "assumed", l = "Time step", n = "Fixed step for mechanics, motors and bus", min = 1e-06, max = 0.0002 }
+t_max = { v = 0.6, u = "s", s = "assumed", l = "Longest run", n = "Default time limit of one punch run", min = 0.01, max = 30.0 }
+gravity = { v = 9.81, u = "m/s^2", s = "assumed", min = 0.0, max = 30.0 }
+integrator = { v = "euler", u = "", s = "assumed", l = "Integration method", n = "MuJoCo integrator", choices = ["euler", "implicitfast", "rk4"] }
+
+[geometry]
+upper_arm_length = { v = 0.36, u = "m", s = "assumed", n = "Shoulder centre to elbow axis", min = 0.1, max = 0.6 }
+forearm_length = { v = 0.32, u = "m", s = "assumed", n = "Elbow axis to fist centre", min = 0.1, max = 0.6 }
+pos_abduction_motor = { v = 0.0, u = "m", s = "assumed", l = "Abduction motor position", n = "Mass position below the shoulder centre", min = 0.0, max = 0.3 }
+pos_bracket_a = { v = 0.02, u = "m", s = "assumed", l = "Bracket A position", n = "Mass position below the shoulder centre", min = 0.0, max = 0.3 }
+pos_bracket_b = { v = 0.08, u = "m", s = "assumed", l = "Bracket B position", n = "Mass position below the shoulder centre", min = 0.0, max = 0.3 }
+pos_rotation_motor = { v = 0.13, u = "m", s = "assumed", l = "Rotation motor position", n = "Mass position below the shoulder centre", min = 0.0, max = 0.3 }
+pos_top_adapter = { v = 0.17, u = "m", s = "assumed", l = "Top adapter position", n = "Mass position below the shoulder centre", min = 0.0, max = 0.6 }
+pos_upper_fixings_top = { v = 0.19, u = "m", s = "assumed", l = "Upper arm fixings, top", n = "Mass position below the shoulder centre", min = 0.0, max = 0.6 }
+pos_upper_extrusion = { v = 0.2325, u = "m", s = "assumed", l = "Upper arm bar position", n = "Mass position below the shoulder centre", min = 0.0, max = 0.6 }
+pos_upper_fixings_bottom = { v = 0.28, u = "m", s = "assumed", l = "Upper arm fixings, bottom", n = "Mass position below the shoulder centre", min = 0.0, max = 0.6 }
+pos_elbow_mount = { v = 0.3, u = "m", s = "assumed", l = "Elbow mount position", n = "Mass position below the shoulder centre", min = 0.0, max = 0.6 }
+pos_forearm_adapter = { v = 0.04, u = "m", s = "assumed", l = "Forearm adapter position", n = "Mass position below the elbow axis", min = 0.0, max = 0.6 }
+pos_fore_fixings_top = { v = 0.08, u = "m", s = "assumed", l = "Forearm fixings, top", n = "Mass position below the elbow axis", min = 0.0, max = 0.6 }
+pos_fore_extrusion = { v = 0.16, u = "m", s = "assumed", l = "Forearm bar position", n = "Mass position below the elbow axis", min = 0.0, max = 0.6 }
+pos_fore_fixings_bottom = { v = 0.23, u = "m", s = "assumed", l = "Forearm fixings, bottom", n = "Mass position below the elbow axis", min = 0.0, max = 0.6 }
+pos_tool_flange = { v = 0.26, u = "m", s = "assumed", l = "Tool flange position", min = 0.0, max = 0.6 }
+post_x = { v = -0.3, u = "m", s = "assumed", l = "Post, sideways", n = "Post centre, x", min = -1.0, max = 1.0 }
+post_y = { v = 0.0, u = "m", s = "assumed", l = "Post, forward", n = "Post centre, y", min = -1.0, max = 1.0 }
+post_section = { v = 0.09, u = "m", s = "assumed", l = "Post width", min = 0.01, max = 0.2 }
+post_bottom_z = { v = -0.85, u = "m", s = "assumed", l = "Post bottom height", n = "Top of the base", min = -2.0, max = -0.1 }
+post_top_z = { v = 0.18, u = "m", s = "assumed", l = "Post top height", n = "Top of the post", min = 0.0, max = 1.0 }
+base_size = { v = 0.6, u = "m", s = "assumed", l = "Base plate width", n = "Square base plate side, centred on the post", min = 0.05, max = 2.0 }
+base_thickness = { v = 0.03, u = "m", s = "assumed", l = "Base plate thickness", min = 0.002, max = 0.2 }
+pitch_motor_x = { v = -0.12, u = "m", s = "assumed", l = "Pitch motor, sideways", min = -0.3, max = 0.0 }
+abduction_motor_y = { v = -0.01, u = "m", s = "assumed", l = "Abduction motor, forward", min = -0.3, max = 0.3 }
+motor_diameter = { v = 0.11, u = "m", s = "assumed", min = 0.02, max = 0.3 }
+motor_depth = { v = 0.065, u = "m", s = "assumed", min = 0.01, max = 0.3 }
+extrusion_section = { v = 0.04, u = "m", s = "assumed", l = "Arm bar width", min = 0.005, max = 0.1 }
+upper_extrusion_length = { v = 0.14, u = "m", s = "assumed", l = "Upper arm bar length", min = 0.02, max = 0.6 }
+fore_extrusion_length = { v = 0.17, u = "m", s = "assumed", l = "Forearm bar length", n = "Forearm extrusion", min = 0.02, max = 0.6 }
+socket_depth = { v = 0.03, u = "m", s = "assumed", n = "Length of each extrusion end held in its socket. Bending is read where the extrusion leaves a socket", min = 0.0, max = 0.3 }
+extrusion_i = { v = 4.3e-08, u = "m^4", s = "assumed", l = "Bar second moment", n = "Of the tube, for the stress in it", min = 1e-10, max = 1e-05 }
+extrusion_c = { v = 0.02, u = "m", s = "assumed", l = "Bar half depth", min = 0.001, max = 0.1 }
+printed_part_width = { v = 0.08, u = "m", s = "assumed", min = 0.01, max = 0.2 }
+printed_part_height = { v = 0.045, u = "m", s = "assumed", n = "Height of those blocks along the arm", min = 0.005, max = 0.2 }
+bracket_width = { v = 0.11, u = "m", s = "assumed", n = "Brackets A and B drawn as plates this wide", min = 0.02, max = 0.3 }
+bracket_thickness = { v = 0.015, u = "m", s = "assumed", min = 0.002, max = 0.05 }
+extrusion_area = { v = 0.00024, u = "m^2", s = "assumed", l = "Bar section area", min = 1e-06, max = 0.01 }
+flange_pitch_x = { v = -0.0875, u = "m", s = "assumed", l = "Pitch flange, sideways", n = "Output face of the pitch motor, from the shoulder centre", min = -0.5, max = 0.5 }
+flange_abduction_y = { v = 0.0225, u = "m", s = "assumed", l = "Abduction flange, forward", n = "Output face of the abduction motor, from the shoulder centre", min = -0.5, max = 0.5 }
+flange_rotation_z = { v = -0.1625, u = "m", s = "assumed", l = "Rotation flange, up", n = "Output face of the rotation motor, from the shoulder centre", min = -0.5, max = 0.5 }
+flange_elbow_x = { v = 0.0325, u = "m", s = "assumed", l = "Elbow flange, sideways", n = "Output face of the elbow motor, from the elbow axis", min = -0.5, max = 0.5 }
+mount_face_x = { v = -0.1525, u = "m", s = "assumed", l = "Mount face, sideways", min = -0.5, max = 0.5 }
+mount_width = { v = 0.12, u = "m", s = "assumed", l = "Shoulder mount width", n = "Shoulder mount drawn as a plate this wide", min = 0.02, max = 0.5 }
+mount_height = { v = 0.12, u = "m", s = "assumed", l = "Shoulder mount height", n = "and this high", min = 0.02, max = 0.5 }
+bracket_b_width = { v = 0.06, u = "m", s = "assumed", l = "Bracket B width", min = 0.01, max = 0.3 }
+fist_size = { v = 0.1, u = "m", s = "assumed", min = 0.02, max = 0.3 }
+fist_padding = { v = 0.03, u = "m", s = "assumed", l = "Fist padding, total", n = "Padding added to the drawn fist cube, total across", min = 0.0, max = 0.1 }
+fist_collision_radius = { v = 0.07, u = "m", s = "assumed", l = "Fist contact radius", n = "Collision sphere at the fist centre", min = 0.01, max = 0.2 }
+
+[pad]
+friction = { v = 0.5, u = "", s = "assumed", l = "Pad friction", min = 0.0, max = 2.0, low = 0.2, high = 0.8 }
+slide_speed = { v = 0.5, u = "m/s", s = "assumed", l = "Friction full above", n = "The friction builds up over about this sliding speed instead of jumping", min = 0.01, max = 5.0 }
+elbow_radius = { v = 0.065, u = "m", s = "assumed", l = "Elbow radius", n = "Room taken by the elbow motor and its mount about the elbow axis, where the pad is concerned", min = 0.01, max = 0.2 }
+
+[fist]
+fitted = { v = "plain", u = "", s = "assumed", l = "Fist fitted", n = "Which of the two swappable fists is on the forearm: its mass, balance and landing spots go with it", choices = ["plain", "gauntlet"] }
+
+[contact]
+elbow_min = { v = -1.5, u = "rad", s = "assumed", l = "Elbow, back", n = "Where the arm's own parts meet, bent the wrong way", min = -6.3, max = 6.3 }
+elbow_max = { v = 2.7, u = "rad", s = "assumed", l = "Elbow, bent", n = "Where the arm's own parts meet", min = -6.3, max = 6.3 }
+abduction_min = { v = -0.5, u = "rad", s = "assumed", l = "Abduction, inward", n = "Where the arm's own parts meet", min = -6.3, max = 6.3 }
+abduction_max = { v = 3.0, u = "rad", s = "assumed", l = "Abduction, over the top", n = "Where the arm's own parts meet, from the other side", min = -6.3, max = 6.3 }
+timeconst = { v = 0.002, u = "s", s = "assumed", l = "Part contact stiffness", n = "Stiffness of those contacts (MuJoCo solref time constant). A shorter time is stiffer. Loads while the parts meet depend on it", min = 0.0005, max = 0.1 }
+
+[body.pitch]
+mass = { v = 1.28, u = "kg", s = "assumed", l = "Weight", min = 0.001, max = 10.0 }
+com_x = { v = -0.00963632, u = "m", s = "assumed", l = "Balance, sideways", n = "Centre of mass in the body's frame, arm hanging", min = -1.0, max = 1.0 }
+com_y = { v = -0.00933567, u = "m", s = "assumed", l = "Balance, forward", min = -1.0, max = 1.0 }
+com_z = { v = 0, u = "m", s = "assumed", l = "Balance, up", min = -1.0, max = 1.0 }
+ixx = { v = 0.00136679, u = "kg.m^2", s = "assumed", l = "Inertia xx", n = "About the centre of mass, axes as the body's" }
+iyy = { v = 0.00248445, u = "kg.m^2", s = "assumed", l = "Inertia yy" }
+izz = { v = 0.0020573, u = "kg.m^2", s = "assumed", l = "Inertia zz" }
+ixy = { v = 5.98331e-05, u = "kg.m^2", s = "assumed", l = "Inertia xy" }
+ixz = { v = 0, u = "kg.m^2", s = "assumed", l = "Inertia xz" }
+iyz = { v = 0, u = "kg.m^2", s = "assumed", l = "Inertia yz" }
+
+[body.abduction]
+mass = { v = 1.4, u = "kg", s = "assumed", l = "Weight", min = 0.001, max = 10.0 }
+com_x = { v = 0, u = "m", s = "assumed", l = "Balance, sideways", n = "Centre of mass in the body's frame, arm hanging", min = -1.0, max = 1.0 }
+com_y = { v = 0.00481713, u = "m", s = "assumed", l = "Balance, forward", min = -1.0, max = 1.0 }
+com_z = { v = -0.111284, u = "m", s = "assumed", l = "Balance, up", min = -1.0, max = 1.0 }
+ixx = { v = 0.00374158, u = "kg.m^2", s = "assumed", l = "Inertia xx", n = "About the centre of mass, axes as the body's" }
+iyy = { v = 0.00366081, u = "kg.m^2", s = "assumed", l = "Inertia yy" }
+izz = { v = 0.00198804, u = "kg.m^2", s = "assumed", l = "Inertia zz" }
+ixy = { v = 0, u = "kg.m^2", s = "assumed", l = "Inertia xy" }
+ixz = { v = 0, u = "kg.m^2", s = "assumed", l = "Inertia xz" }
+iyz = { v = -0.000569601, u = "kg.m^2", s = "assumed", l = "Inertia yz" }
+
+[body.rotation]
+mass = { v = 1.47, u = "kg", s = "assumed", l = "Weight", min = 0.001, max = 10.0 }
+com_x = { v = 0, u = "m", s = "assumed", l = "Balance, sideways", n = "Centre of mass in the body's frame, arm hanging", min = -1.0, max = 1.0 }
+com_y = { v = 0, u = "m", s = "assumed", l = "Balance, forward", min = -1.0, max = 1.0 }
+com_z = { v = -0.330085, u = "m", s = "assumed", l = "Balance, up", min = -1.0, max = 1.0 }
+ixx = { v = 0.00685013, u = "kg.m^2", s = "assumed", l = "Inertia xx", n = "About the centre of mass, axes as the body's" }
+iyy = { v = 0.00642054, u = "kg.m^2", s = "assumed", l = "Inertia yy" }
+izz = { v = 0.00143059, u = "kg.m^2", s = "assumed", l = "Inertia zz" }
+ixy = { v = 0, u = "kg.m^2", s = "assumed", l = "Inertia xy" }
+ixz = { v = 0, u = "kg.m^2", s = "assumed", l = "Inertia xz" }
+iyz = { v = 0, u = "kg.m^2", s = "assumed", l = "Inertia yz" }
+
+[body.elbow]
+mass = { v = 0.29, u = "kg", s = "assumed", l = "Weight", min = 0.001, max = 10.0 }
+com_x = { v = 0.0201779, u = "m", s = "assumed", l = "Balance, sideways", n = "Centre of mass in the body's frame, arm hanging", min = -1.0, max = 1.0 }
+com_y = { v = 0, u = "m", s = "assumed", l = "Balance, forward", min = -1.0, max = 1.0 }
+com_z = { v = -0.0810208, u = "m", s = "assumed", l = "Balance, up", min = -1.0, max = 1.0 }
+ixx = { v = 0.00181784, u = "kg.m^2", s = "assumed", l = "Inertia xx", n = "About the centre of mass, axes as the body's" }
+iyy = { v = 0.00189442, u = "kg.m^2", s = "assumed", l = "Inertia yy" }
+izz = { v = 0.00017208, u = "kg.m^2", s = "assumed", l = "Inertia zz" }
+ixy = { v = 0, u = "kg.m^2", s = "assumed", l = "Inertia xy" }
+ixz = { v = -0.000372916, u = "kg.m^2", s = "assumed", l = "Inertia xz" }
+iyz = { v = 0, u = "kg.m^2", s = "assumed", l = "Inertia yz" }
+
+[fist_plain]
+mass = { v = 0.5, u = "kg", s = "assumed", l = "Plain fist weight", min = 0.001, max = 10.0 }
+com_x = { v = 0, u = "m", s = "assumed", l = "Plain fist balance, sideways", n = "Centre of mass in the body's frame, arm hanging", min = -1.0, max = 1.0 }
+com_y = { v = 0, u = "m", s = "assumed", l = "Plain fist balance, forward", min = -1.0, max = 1.0 }
+com_z = { v = -0.314839, u = "m", s = "assumed", l = "Plain fist balance, up", min = -1.0, max = 1.0 }
+ixx = { v = 0.000828351, u = "kg.m^2", s = "assumed", l = "Plain fist inertia xx", n = "About the centre of mass, axes as the body's" }
+iyy = { v = 0.000828351, u = "kg.m^2", s = "assumed", l = "Plain fist inertia yy" }
+izz = { v = 0.000591972, u = "kg.m^2", s = "assumed", l = "Plain fist inertia zz" }
+ixy = { v = 0, u = "kg.m^2", s = "assumed", l = "Plain fist inertia xy" }
+ixz = { v = 0, u = "kg.m^2", s = "assumed", l = "Plain fist inertia xz" }
+iyz = { v = 0, u = "kg.m^2", s = "assumed", l = "Plain fist inertia yz" }
+
+[fist_gauntlet]
+mass = { v = 0.55, u = "kg", s = "assumed", l = "Gauntlet weight", min = 0.001, max = 10.0 }
+com_x = { v = 0, u = "m", s = "assumed", l = "Gauntlet balance, sideways", n = "Centre of mass in the body's frame, arm hanging", min = -1.0, max = 1.0 }
+com_y = { v = 0, u = "m", s = "assumed", l = "Gauntlet balance, forward", min = -1.0, max = 1.0 }
+com_z = { v = -0.319327, u = "m", s = "assumed", l = "Gauntlet balance, up", min = -1.0, max = 1.0 }
+ixx = { v = 0.00111333, u = "kg.m^2", s = "assumed", l = "Gauntlet inertia xx", n = "About the centre of mass, axes as the body's" }
+iyy = { v = 0.00119062, u = "kg.m^2", s = "assumed", l = "Gauntlet inertia yy" }
+izz = { v = 0.00078805, u = "kg.m^2", s = "assumed", l = "Gauntlet inertia zz" }
+ixy = { v = 0, u = "kg.m^2", s = "assumed", l = "Gauntlet inertia xy" }
+ixz = { v = 0, u = "kg.m^2", s = "assumed", l = "Gauntlet inertia xz" }
+iyz = { v = 0, u = "kg.m^2", s = "assumed", l = "Gauntlet inertia yz" }
+
+[mass]
+source = { v = "cad", u = "", s = "assumed", l = "Masses from", n = "cad: the bodies in body.<joint> and the fitted fist. list: the parts below, on the arm's centre line", choices = ["cad", "list"] }
+abduction_motor = { v = 1.1, u = "kg", s = "assumed", min = 0.001, max = 10.0 }
+bracket_a = { v = 0.18, u = "kg", s = "assumed", l = "Bracket A", min = 0.001, max = 10.0 }
+bracket_b = { v = 0.3, u = "kg", s = "assumed", l = "Bracket B", min = 0.001, max = 10.0 }
+rotation_motor = { v = 1.1, u = "kg", s = "assumed", min = 0.001, max = 10.0 }
+top_adapter = { v = 0.1, u = "kg", s = "assumed", min = 0.001, max = 10.0 }
+upper_fixings_top = { v = 0.01, u = "kg", s = "assumed", l = "Upper arm fixings, top", min = 0.0001, max = 10.0 }
+upper_extrusion = { v = 0.12, u = "kg", s = "assumed", l = "Upper arm bar", min = 0.001, max = 10.0 }
+upper_fixings_bottom = { v = 0.01, u = "kg", s = "assumed", l = "Upper arm fixings, bottom", min = 0.0001, max = 10.0 }
+elbow_mount = { v = 0.15, u = "kg", s = "assumed", min = 0.001, max = 10.0 }
+elbow_motor = { v = 1.1, u = "kg", s = "assumed", min = 0.001, max = 10.0 }
+forearm_adapter = { v = 0.17, u = "kg", s = "assumed", min = 0.001, max = 10.0 }
+fore_fixings_top = { v = 0.01, u = "kg", s = "assumed", l = "Forearm fixings, top", min = 0.0001, max = 10.0 }
+fore_extrusion = { v = 0.12, u = "kg", s = "assumed", l = "Forearm bar", min = 0.001, max = 10.0 }
+fore_fixings_bottom = { v = 0.01, u = "kg", s = "assumed", l = "Forearm fixings, bottom", min = 0.0001, max = 10.0 }
+tool_flange = { v = 0.07, u = "kg", s = "assumed", min = 0.001, max = 10.0 }
+fist = { v = 0.5, u = "kg", s = "assumed", n = "Boxing fist", min = 0.001, max = 10.0 }
+solid_inertia_scale = { v = 1.0, u = "", s = "assumed", l = "Part inertia, scale", min = 0.0, max = 1.0 }
+
+[motor.default]
+torque_peak = { v = 50.0, u = "N.m", s = "assumed", l = "Peak torque", n = "A made-up motor. Put your own motor's data sheet here", min = 0.1, max = 500.0 }
+torque_rated = { v = 16.0, u = "N.m", s = "assumed", l = "Rated torque", n = "Rated output torque, saturation starts above it", min = 0.1, max = 500.0 }
+kt = { v = 1.5, u = "N.m/A", s = "assumed", l = "Torque per amp", n = "Output torque per A rms below rated torque", min = 0.01, max = 100.0 }
+i_peak_at_rated = { v = 15.1, u = "A", s = "assumed", l = "Current at rated torque", n = "Phase current, peak value, at rated torque", min = 0.1, max = 1000.0 }
+i_peak_at_peak = { v = 70.0, u = "A", s = "assumed", l = "Current at peak torque", n = "Phase current, peak value, at peak torque", min = 0.1, max = 1000.0 }
+saturation = { v = true, u = "", s = "assumed", l = "Magnetic saturation" }
+r_phase = { v = 0.13, u = "ohm", s = "assumed", l = "Winding resistance", min = 0.001, max = 10.0 }
+r_temp_coeff = { v = 0.00393, u = "1/K", s = "assumed", l = "Resistance rise with heat", min = 0.0, max = 0.01 }
+curve = { v = "published", u = "", s = "assumed", l = "Torque and speed curve", choices = ["published", "linear"] }
+w_noload = { v = 38.0, u = "rad/s", s = "assumed", l = "Speed without load", min = 1.0, max = 500.0 }
+v_nominal = { v = 48.0, u = "V", s = "assumed", l = "Rated voltage", n = "Bus voltage the torque curve is given at", min = 1.0, max = 200.0 }
+torque_rate = { v = 25000.0, u = "N.m/s", s = "assumed", l = "Torque change rate", n = "Fastest change of motor torque, in the live engine and its strike planner", min = 100.0, max = 10000000.0, low = 15000.0, high = 50000.0 }
+phase_voltage_share = { v = 0.408, u = "", s = "assumed", l = "Usable share of voltage", min = 0.05, max = 10.0 }
+drive_loss = { v = 8.0, u = "W", s = "assumed", l = "Drive electronics loss", n = "Fixed loss in each motor's drive", min = 0.0, max = 100.0 }
+c_drive = { v = 0.0003, u = "F", s = "assumed", l = "Drive capacitance", min = 1e-06, max = 0.1 }
+rotor_inertia = { v = 0.004, u = "kg.m^2", s = "assumed", l = "Rotor inertia", n = "Seen at the output, behind the gearbox. Seldom published, and worth measuring", min = 0.0, max = 0.1, low = 0.002, high = 0.016 }
+fault_action = { v = "coast", u = "", s = "assumed", l = "On a motor fault", choices = ["coast", "short"] }
+v_over = { v = 65.0, u = "V", s = "assumed", l = "Over-voltage fault", n = "Over-voltage fault", min = 1.0, max = 500.0 }
+v_under = { v = 18.0, u = "V", s = "assumed", l = "Under-voltage fault", n = "Under-voltage fault", min = 0.0, max = 500.0 }
+t_warn = { v = 110.0, u = "degC", s = "assumed", l = "Heat warning", n = "Motor's own temperature warning", min = 0.0, max = 300.0 }
+t_fault = { v = 130.0, u = "degC", s = "assumed", l = "Heat limit", n = "Over-temperature fault", min = 0.0, max = 300.0 }
+
+[gearbox.default]
+eta_drive = { v = 0.93, u = "", s = "assumed", l = "Efficiency, driving", min = 0.05, max = 1.0, low = 0.85, high = 0.98 }
+eta_back = { v = 0.93, u = "", s = "assumed", l = "Efficiency, driven back", min = 0.05, max = 1.0, low = 0.85, high = 0.98 }
+friction_coulomb = { v = 0.4, u = "N.m", s = "assumed", l = "Constant friction", min = 0.0, max = 20.0, low = 0.2, high = 1.0 }
+friction_viscous = { v = 0.0, u = "N.m.s/rad", s = "assumed", l = "Friction per speed", n = "Friction proportional to speed", min = 0.0, max = 5.0 }
+friction_smooth_w = { v = 0.05, u = "rad/s", s = "assumed", l = "Friction reversal speed", n = "Speed over which Coulomb friction changes sign (tanh)", min = 0.0001, max = 5.0 }
+
+[supply]
+v_set = { v = 48.0, u = "V", s = "assumed", l = "Output voltage", n = "Output voltage setting", min = 1.0, max = 200.0 }
+r_out = { v = 0.015, u = "ohm", s = "assumed", l = "Output resistance", n = "Output resistance", min = 0.0001, max = 10.0 }
+c_out = { v = 0.005, u = "F", s = "assumed", l = "Output capacitance", n = "Output capacitance", min = 1e-06, max = 1.0 }
+i_peak = { v = 50.0, u = "A", s = "assumed", l = "Current limit", n = "A made-up supply. Put your own here", min = 0.1, max = 1000.0 }
+i_rated = { v = 25.0, u = "A", s = "assumed", l = "Rated current", min = 0.1, max = 1000.0 }
+t_overload = { v = 3.0, u = "s", s = "assumed", l = "Overload time", n = "Time above rated current before it latches off", min = 0.001, max = 600.0 }
+p_avg_limit = { v = 1200.0, u = "W", s = "assumed", l = "Average power limit", n = "Average power rule", min = 1.0, max = 100000.0 }
+duty_limit = { v = 0.5, u = "", s = "assumed", l = "Overload share of time", n = "Largest share of time above rated current", min = 0.01, max = 1.0 }
+avg_window = { v = 10.0, u = "s", s = "assumed", l = "Averaging time", n = "Window for the average power and duty trackers", min = 0.1, max = 600.0 }
+idle_w = { v = 15.0, u = "W", s = "assumed", l = "Electronics load", n = "Controllers and idle loads at the bus bars", min = 0.0, max = 1000.0 }
+ideal = { v = true, u = "", s = "assumed", l = "Ideal supply", n = "Unlimited: a stiff supply with no current, power or overload limit. The preset real_supply turns the real one on" }
+ideal_power_cap = { v = 0.0, u = "W", s = "assumed", l = "Power cap, ideal supply", n = "With ideal on: a cap on the motors' power. 0 is off", min = 0.0, max = 100000.0 }
+
+[wiring]
+trunk_length = { v = 1.0, u = "m", s = "assumed", l = "Main cable length", n = "Supply to bus bars, one way", min = 0.01, max = 50.0 }
+trunk_r_per_m = { v = 0.0033, u = "ohm/m", s = "assumed", l = "Main cable resistance", min = 1e-05, max = 1.0 }
+branch_length = { v = 1.5, u = "m", s = "assumed", l = "Motor cable length", n = "Bus bars to each motor, one way", min = 0.01, max = 50.0 }
+branch_r_per_m = { v = 0.021, u = "ohm/m", s = "assumed", l = "Motor cable resistance", min = 1e-05, max = 1.0 }
+
+[clamp]
+type = { v = "tracking", u = "", s = "assumed", l = "Clamp fitted", choices = ["tracking", "threshold", "none"] }
+c = { v = 0.001, u = "F", s = "assumed", l = "Clamp capacitance", min = 1e-06, max = 1.0 }
+r = { v = 2.5, u = "ohm", s = "assumed", l = "Clamp resistor", min = 0.01, max = 1000.0 }
+v_on_offset = { v = 3.0, u = "V", s = "assumed", l = "On, above input", min = 0.01, max = 50.0 }
+v_off_offset = { v = 2.0, u = "V", s = "assumed", l = "Off, above input", min = 0.0, max = 50.0 }
+reverse_block = { v = true, u = "", s = "assumed", l = "Blocks reverse current" }
+v_on = { v = 54.0, u = "V", s = "assumed", l = "On voltage", min = 1.0, max = 500.0 }
+v_off = { v = 53.0, u = "V", s = "assumed", l = "Off voltage", min = 1.0, max = 500.0 }
+p_rating = { v = 60.0, u = "W", s = "assumed", l = "Resistor power rating", min = 0.1, max = 10000.0 }
+v_warn = { v = 61.0, u = "V", s = "assumed", l = "Bus voltage warning", min = 1.0, max = 500.0 }
+avg_window = { v = 10.0, u = "s", s = "assumed", l = "Averaging time", n = "Window for the resistor's average power against its rating", min = 0.1, max = 600.0 }
+c_th = { v = 40.0, u = "J/K", s = "assumed", l = "Resistor heat capacity", min = 0.01, max = 100000.0 }
+g_th = { v = 0.3, u = "W/K", s = "assumed", l = "Resistor cooling", min = 0.0001, max = 1000.0 }
+
+[thermal.default]
+c_winding = { v = 12.0, u = "J/K", s = "assumed", l = "Winding heat capacity", n = "Winding heat capacity", min = 0.01, max = 100000.0 }
+c_case = { v = 700.0, u = "J/K", s = "assumed", l = "Case heat capacity", n = "Case and gearbox heat capacity", min = 0.01, max = 1000000.0 }
+g_wc = { v = 2.2, u = "W/K", s = "assumed", l = "Cooling, winding to case", n = "Winding to case. Chosen so winding-to-case and case-to-room resistances are about equal", min = 0.0001, max = 1000.0 }
+g_ca = { v = 2.0, u = "W/K", s = "assumed", l = "Cooling, case to air", n = "Case to ambient", min = 0.0001, max = 1000.0 }
+
+[sensor]
+encoder_step = { v = 0.0005, u = "rad", s = "assumed", l = "Encoder step", min = 0.0, max = 0.05 }
+speed_noise = { v = 0.1, u = "rad/s", s = "assumed", l = "Speed noise", n = "Noise left in the motor's own speed signal, rms. Its damping loop works from the same signal, so this decides how much damping a joint takes", min = 0.0, max = 5.0 }
+speed_filter = { v = 0.001, u = "s", s = "assumed", l = "Speed filter time", n = "The reported speed trails the true one by this much, and its noise changes at this pace", min = 1e-05, max = 0.05 }
+seed = { v = 1.0, u = "", s = "assumed", l = "Noise pattern", n = "The noise is drawn beforehand from this number, so a run can be repeated exactly", min = 0.0, max = 1000000.0 }
+
+[board]
+observer_rate = { v = 30.0, u = "1/s", s = "assumed", l = "State estimate rate", min = 1.0, max = 200.0 }
+observer_fast = { v = 60.0, u = "1/s", s = "assumed", l = "Estimate rate after contact", min = 1.0, max = 300.0 }
+observer_fast_time = { v = 0.2, u = "s", s = "assumed", l = "Fast estimate lasts", n = "and how long that moment is", min = 0.0, max = 2.0 }
+disturbance_max = { v = 8.0, u = "N.m", s = "assumed", l = "Largest unknown load", n = "Most torque it puts down to something it does not know: a wrong mass, friction, a push. While the fist or forearm rests on the pad it may be all the motor has", min = 0.0, max = 50.0 }
+restart_error = { v = 0.05, u = "rad", s = "assumed", l = "Picture dropped at", n = "A joint this far from where it should be has hit something: the picture starts again from what the motors report", min = 0.005, max = 1.0 }
+restart_error_soon = { v = 0.15, u = "rad", s = "assumed", l = "Dropped again at", n = "The same for a moment after such a start", min = 0.005, max = 1.0 }
+restart_soon = { v = 0.05, u = "s", s = "assumed", l = "for this long", n = "and how long that moment is: about what the fast estimate needs to settle", min = 0.0, max = 1.0 }
+speed_time = { v = 0.008, u = "s", s = "assumed", l = "Correction, speed", n = "Time in which a speed off the planned one is asked to vanish", min = 0.002, max = 0.2 }
+position_time = { v = 0.024, u = "s", s = "assumed", l = "Correction, angle", n = "and the same for an angle", min = 0.004, max = 0.5 }
+guard_lead = { v = 0.003, u = "s", s = "assumed", l = "Range brake lead", n = "The range brake of a strike is set for where the joint will be this much later: half a held command and half the time a motor needs to turn its torque round", min = 0.0, max = 0.05 }
+guard_kd = { v = 4.0, u = "N.m.s/rad", s = "assumed", l = "Range brake damping", n = "Most damping put in the motor itself where a strike brakes a joint near its range end", min = 0.0, max = 60.0 }
+guard_kd_rotation = { v = 2.5, u = "N.m.s/rad", s = "assumed", l = "Range brake, rotation", n = "The same for the rotation joint, which has the least inertia", min = 0.0, max = 60.0 }
+
+[control]
+host_rate = { v = 100.0, u = "Hz", s = "assumed", l = "Host rate", min = 1.0, max = 10000.0 }
+board_rate = { v = 500.0, u = "Hz", s = "assumed", l = "Controller board rate", min = 10.0, max = 20000.0 }
+can_delay = { v = 0.001, u = "s", s = "assumed", l = "CAN bus delay", n = "Four commands and replies on the bus", min = 0.0, max = 0.1 }
+can_torque = { v = 50.0, u = "N.m", s = "assumed", l = "Torque field", min = 1.0, max = 500.0 }
+can_speed = { v = 40.0, u = "rad/s", s = "assumed", l = "Speed field", min = 1.0, max = 500.0 }
+contact_delay = { v = 0.004, u = "s", s = "assumed", l = "Contact detection delay", min = 0.0, max = 0.5 }
+ideal = { v = false, u = "", s = "assumed", l = "Ideal controller", n = "No rates and no delays, for cross-checks" }
+model_error = { v = 0.0, u = "", s = "assumed", l = "Controller's mass error", n = "How much heavier the controller takes every body of the arm to be than it is. The arm itself keeps its masses", min = -0.5, max = 0.5, low = -0.05, high = 0.05 }
+range_guard = { v = true, u = "", s = "assumed", l = "Brake near joint limits", n = "Torque ramps to zero and reverses near a joint limit" }
+limit_ramp = { v = 0.17453292519943295, u = "rad", s = "assumed", l = "Joint limit ramp", min = 0.001, max = 1.6 }
+range_event_margin = { v = 0.008726646259971648, u = "rad", s = "assumed", l = "Joint limit tolerance", min = 0.0, max = 0.5 }
+speed_limit = { v = 35.0, u = "rad/s", s = "assumed", l = "Joint speed limit", n = "Feed-forward is cut above this joint speed", min = 0.1, max = 500.0 }
+t_warn = { v = 70.0, u = "degC", s = "assumed", l = "Warm above", n = "Controller warning temperature", min = 0.0, max = 300.0 }
+heat_cutoff = { v = false, u = "", s = "assumed", l = "Heat cutoff, reference runner", n = "On: the controller drops to Hold at t_hold and the motors fault at t_fault. Off: temperatures are worked out and shown, and stop nothing" }
+t_hold = { v = 95.0, u = "degC", s = "assumed", l = "Hot above", n = "Controller drops to Hold", min = 0.0, max = 300.0 }
+hold_kp = { v = 42.0, u = "N.m/rad", s = "assumed", l = "Hold stiffness", n = "Hold mode starting gain", min = 0.0, max = 3000.0 }
+hold_kd = { v = 1.2, u = "N.m.s/rad", s = "assumed", l = "Hold damping", n = "Hold mode starting gain", min = 0.0, max = 60.0 }
+follow_kp = { v = 20.0, u = "N.m/rad", s = "assumed", l = "Follow stiffness", n = "Follow mode starting gain", min = 0.0, max = 3000.0 }
+follow_kd = { v = 0.8, u = "N.m.s/rad", s = "assumed", l = "Follow damping", n = "Follow mode starting gain", min = 0.0, max = 60.0 }
+punch_hold_kp = { v = 42.0, u = "N.m/rad", s = "assumed", l = "Held joint stiffness", n = "Joints a scripted punch holds still, with the torque the driven joints put on them fed forward", min = 0.0, max = 3000.0 }
+punch_hold_kd = { v = 1.2, u = "N.m.s/rad", s = "assumed", l = "Held joint damping", n = "and their damping", min = 0.0, max = 60.0 }
+hold_feedforward = { v = true, u = "", s = "assumed", l = "Held joints fed forward", n = "The controller works out the torque a held joint needs from the arm's masses, instead of leaving it to the gains above" }
+brake_stop_speed = { v = 0.3, u = "rad/s", s = "assumed", l = "Brake to hold speed", min = 0.001, max = 10.0 }
+stop_settle_time = { v = 0.15, u = "s", s = "assumed", l = "Run on after stop", n = "A run ends this long after the arm stops", min = 0.0, max = 10.0 }
+brake_kd = { v = 55.0, u = "N.m.s/rad", s = "assumed", l = "Brake damping", min = 0.0, max = 60.0 }
+return_speed = { v = 2.0, u = "rad/s", s = "assumed", l = "Return speed", n = "Joint speed when the arm is moved to an end pose or back to the start pose in a session", min = 0.01, max = 30.0 }
+power_budget_w = { v = 0.0, u = "W", s = "assumed", l = "Power budget, reference runner", n = "All driving torques are scaled by one factor so that the estimated draw of the motors fits. 0 is off", min = 0.0, max = 100000.0 }
+power_budget_margin = { v = 0.1, u = "", s = "assumed", l = "Power budget margin", n = "Share of the power budget held back for what the estimate leaves out: drive losses, wiring, and the speed gained between cycles", min = 0.0, max = 0.9 }
+
+[limits.pitch]
+torque = { v = 50.0, u = "N.m", s = "assumed", l = "Torque limit", min = 0.0, max = 500.0 }
+q_min = { v = -4.71238898038469, u = "rad", s = "assumed", l = "Lowest angle", n = "All the way round", min = -6.3, max = 6.3 }
+q_max = { v = 4.71238898038469, u = "rad", s = "assumed", l = "Highest angle", n = "All the way round", min = -6.3, max = 6.3 }
+
+[limits.abduction]
+torque = { v = 50.0, u = "N.m", s = "assumed", l = "Torque limit", min = 0.0, max = 500.0 }
+q_min = { v = -0.2617993877991494, u = "rad", s = "assumed", l = "Lowest angle", min = -6.3, max = 6.3 }
+q_max = { v = 2.0943951023931953, u = "rad", s = "assumed", l = "Highest angle", min = -6.3, max = 6.3 }
+
+[limits.rotation]
+torque = { v = 30.0, u = "N.m", s = "assumed", l = "Torque limit", min = 0.0, max = 500.0 }
+q_min = { v = -1.7453292519943295, u = "rad", s = "assumed", l = "Lowest angle", min = -6.3, max = 6.3 }
+q_max = { v = 1.7453292519943295, u = "rad", s = "assumed", l = "Highest angle", min = -6.3, max = 6.3 }
+
+[limits.elbow]
+torque = { v = 50.0, u = "N.m", s = "assumed", l = "Torque limit", min = 0.0, max = 500.0 }
+q_min = { v = 0.0, u = "rad", s = "assumed", l = "Lowest angle", n = "Straight", min = -6.3, max = 6.3 }
+q_max = { v = 2.530727415391778, u = "rad", s = "assumed", l = "Highest angle", min = -6.3, max = 6.3 }
+
+[environment]
+t_ambient = { v = 25.0, u = "degC", s = "assumed", l = "Room temperature", n = "Room temperature and start temperature", min = -40.0, max = 80.0 }
+collision_timeconst = { v = 0.002, u = "s", s = "assumed", l = "Post contact stiffness", n = "Stiffness of arm against post and base contacts (MuJoCo solref time constant)", min = 0.0002, max = 0.1 }
+collision_friction = { v = 0.5, u = "", s = "assumed", l = "Post contact friction", n = "Friction of those contacts", min = 0.0, max = 2.0 }
+
+[engine]
+dt = { v = 0.00025, u = "s", s = "assumed", l = "Time step", n = "Step of the live engine", min = 2e-05, max = 0.0005 }
+control_every = { v = 0.002, u = "s", s = "assumed", l = "Control cycle", min = 0.00025, max = 0.02 }
+recover_time = { v = 1.0, u = "s", s = "assumed", l = "Restart after a trip", n = "After a trip the arm coasts this long, then carries on by itself", min = 0.0, max = 10.0 }
+capture_before = { v = 0.5, u = "s", s = "assumed", l = "Recorded before contact", n = "Kept before contact for every hit", min = 0.05, max = 2.0 }
+capture_after = { v = 0.5, u = "s", s = "assumed", l = "Recorded after contact", n = "Kept after contact for every hit", min = 0.05, max = 2.0 }
+result_delay = { v = 0.05, u = "s", s = "assumed", l = "Result shown after", n = "The hit's numbers are ready this long after contact, or at separation if that is later than the force peak", min = 0.02, max = 0.3 }
+hit_speed = { v = 0.7, u = "m/s", s = "assumed", l = "Slowest hit", n = "A touch slower than this along the pad's normal is a push, not a hit", min = 0.0, max = 5.0 }
+hits_kept = { v = 50.0, u = "", s = "assumed", l = "Hits kept", n = "Punches and pad hits kept with all their channels", min = 1.0, max = 500.0 }
+bag_damping = { v = 20.0, u = "N.m.s/rad", s = "assumed", l = "Bag swing damping", n = "Swing damping of the heavy bag in the live engine, so it comes to rest in a few seconds", min = 0.0, max = 500.0 }
+
+[follow]
+speed_time = { v = 0.005, u = "s", s = "assumed", l = "Speed response time", n = "Time in which a speed error of the planned arm is asked to vanish", min = 0.001, max = 0.1 }
+position_time = { v = 0.012, u = "s", s = "assumed", l = "Position response time", n = "Near the goal the wanted speed is the angle error over this time", min = 0.002, max = 0.5 }
+accel_share = { v = 0.8, u = "", s = "assumed", l = "Torque kept for braking", n = "Share of each motor's torque the braking curve counts on", min = 0.1, max = 1.0 }
+lead_angle = { v = 0.004, u = "rad", s = "assumed", l = "Lead on the hand", n = "The goal's own speed is fed forward only as far as the joint can stop from within this angle, so a drag that ends suddenly does not overshoot", min = 0.0, max = 0.2 }
+return_share = { v = 0.6, u = "", s = "assumed", l = "Torque for the return", n = "Share of peak torque used to bring the arm back after a strike. Copper loss goes with its square", min = 0.1, max = 1.0 }
+goal_gap = { v = 0.05, u = "s", s = "assumed", l = "Longest drag gap", n = "Goals closer together than this are one drag and are joined by a straight line in time; a goal after a longer gap is a jump", min = 0.0, max = 0.5 }
+drive_speed = { v = 0.8, u = "m/s", s = "assumed", l = "Hand drives in above", n = "A hand that takes the fist into the pad faster than this, along its normal, is not braked before the face: the fist hits", min = 0.1, max = 20.0 }
+drive_time = { v = 0.06, u = "s", s = "assumed", l = "Aim behind the face", n = "The arm then aims as far behind the face as the hand would go in this time: the faster the hand, the harder the hit", min = 0.0, max = 1.0 }
+drive_depth = { v = 0.2, u = "m", s = "assumed", l = "No further behind", n = "and no further than this", min = 0.0, max = 0.5 }
+drive_for = { v = 0.3, u = "s", s = "assumed", l = "Drive lasts", n = "A fist that has not met the pad this long after the hand went in is braked again", min = 0.02, max = 2.0 }
+press_still = { v = 4.0, u = "rad/s", s = "assumed", l = "Pushes when slower than", n = "A fist that has just hit is held where it is until every joint is slower than this, and only then pushes on", min = 0.1, max = 50.0 }
+press_gain = { v = 0.5, u = "", s = "assumed", l = "Push per drag distance", n = "A hand that drags the fist past the pad's face asks for this share of the distance in the pad, so the push grows with the drag: the controller presses with what the pad pushes back at that depth, along its normal, and holds the fist where it is on the face", min = 0.0, max = 1.0 }
+press_depth = { v = 0.05, u = "m", s = "assumed", l = "Deepest push", n = "and for no more than this. The motors' torque is reached first on the firm pad", min = 0.0, max = 0.2 }
+press_rate = { v = 3000.0, u = "N/s", s = "assumed", l = "Push builds up at", n = "The push comes and goes no faster than this", min = 10.0, max = 1000000.0 }
+lean_depth = { v = 0.003, u = "m", s = "assumed", l = "Rest depth when released", n = "Once the hand has let go, a goal inside the pad leaves the fist resting on it this deep", min = 0.0, max = 0.1 }
+turn_angle = { v = 0.15, u = "rad", s = "assumed", l = "Elbow swap angle", n = "A joint goal that jumps further than this while the hand has hardly moved is the elbow changing side", min = 0.01, max = 3.0 }
+turn_speed = { v = 6.0, u = "rad/s", s = "assumed", l = "Elbow swap speed", n = "In a slow drag the elbow changes side at this joint speed", min = 0.1, max = 100.0 }
+turn_pace = { v = 20.0, u = "rad/m", s = "assumed", l = "Elbow swap per speed", n = "and faster in a fast one: this many rad/s for each m/s of the hand", min = 0.0, max = 1000.0 }
+stall_time = { v = 0.4, u = "s", s = "assumed", l = "Ease off when stuck", n = "Pushing against something that does not move for this long eases the torque off to stall_share", min = 0.05, max = 10.0 }
+stall_share = { v = 0.25, u = "", s = "assumed", l = "Torque kept when stuck", n = "Share of peak torque kept while eased off, so a goal left behind the post does not cook the motors", min = 0.05, max = 1.0 }
+jog_speed = { v = 0.5, u = "m/s", s = "assumed", l = "Key move speed", n = "Speed of the goal under the jog keys", min = 0.01, max = 5.0 }
+
+[strike]
+plan_time = { v = 0.045, u = "s", s = "assumed", l = "Time to plan", n = "Working a strike out takes this long of the arm's time", min = 0.0, max = 0.5 }
+quick_time = { v = 0.01, u = "s", s = "assumed", l = "Time to adapt plan", min = 0.0, max = 0.5 }
+quick_share = { v = 0.9, u = "", s = "assumed", l = "Adapted plan used above", n = "An adapted plan is thrown when it is worth this share of the one it came from. If not, a new one is worked out", min = 0.0, max = 2.0 }
+on_share = { v = 0.5, u = "", s = "assumed", l = "Thrown on above", min = 0.0, max = 2.0 }
+fit_share = { v = 0.6, u = "", s = "assumed", l = "Plan kept above", n = "A strike that would give less than this share of its forecast from where the arm is when it is to be thrown is fitted again first", min = 0.0, max = 2.0 }
+aim_time = { v = 0.005, u = "s", s = "assumed", l = "Time to aim again", n = "Correcting a strike in flight takes this long, so it is worked out for where the arm will be by then", min = 0.0, max = 0.1 }
+pad_cost = { v = 40000.0, u = "N/m", s = "assumed", l = "Cost of forearm first", n = "Counted against a strike whose forearm or elbow comes nearer the pad than pad_room before the fist has landed", min = 0.0, max = 1000000.0 }
+pad_room = { v = 0.005, u = "m", s = "assumed", l = "Forearm room to pad", n = "Room kept between forearm or elbow and the pad until the fist lands", min = 0.0, max = 0.1 }
+forecast_error = { v = 0.05, u = "", s = "assumed", l = "Forecast error, own", n = "How far a blow lands from its forecast in this simulation, where every input is known: noise, delays and aiming in flight. Part of the range given with an expected force; the rest comes from the inputs that have a low and a high value", min = 0.0, max = 1.0 }
+forecast_low = { v = 0.15, u = "", s = "assumed", l = "Forecast range, down", min = 0.0, max = 1.0 }
+forecast_high = { v = 0.09, u = "", s = "assumed", l = "Forecast range, up", n = "and how far above", min = 0.0, max = 5.0 }
+plan_dt = { v = 0.001, u = "s", s = "assumed", l = "Search time step", n = "Step of the planner's first search", min = 0.0001, max = 0.002 }
+plan_dt_fine = { v = 0.0005, u = "s", s = "assumed", l = "Fine time step", n = "Step of the planner's refinement", min = 0.0001, max = 0.002 }
+t_max = { v = 0.2, u = "s", s = "assumed", l = "Longest strike", n = "Longest strike the planner looks at", min = 0.05, max = 1.0 }
+timeout = { v = 0.35, u = "s", s = "assumed", l = "Miss after", n = "A strike that has not touched by then is a miss", min = 0.05, max = 2.0 }
+switch_width = { v = 0.2, u = "", s = "assumed", l = "Full torque threshold", n = "A joint gives full torque while its pull on the fist is above this share of the strongest joint's, and fades through zero below it. The narrower, the nearer to an on and off switch, and the more a joint swings between full torque both ways", min = 0.01, max = 1.0 }
+idle_damping = { v = 20.0, u = "1/s", s = "assumed", l = "Idle joint damping", n = "Damping rate of a joint the strike does not need", min = 0.0, max = 500.0 }
+search_range = { v = 12.0, u = "", s = "assumed", l = "Search width", min = 1.0, max = 50.0 }
+horizon_short = { v = 0.045, u = "s", s = "assumed", l = "Short strike time", n = "Shortest strike time tried", min = 0.01, max = 0.5 }
+horizon_mid = { v = 0.08, u = "s", s = "assumed", l = "Middle strike time", n = "Middle strike time tried", min = 0.01, max = 0.5 }
+horizon_long = { v = 0.13, u = "s", s = "assumed", l = "Long strike time", n = "Longest strike time tried", min = 0.01, max = 0.5 }
+full_force = { v = 800.0, u = "N", s = "assumed", l = "Good enough force", n = "A strike worth this much on the firm pad is thrown from where the arm is. Below it the arm looks for a better pose to draw back to", min = 0.0, max = 20000.0 }
+draw_cost = { v = 1500.0, u = "N/s", s = "assumed", l = "Cost of drawing back", n = "Peak force that makes up for a second spent drawing back", min = 0.0, max = 100000.0 }
+hurry = { v = 3.0, u = "", s = "assumed", l = "Hurry when others wait", n = "While other strikes wait their turn, the time spent drawing back counts this many times over", min = 1.0, max = 100.0 }
+side_cost = { v = 40.0, u = "N.s/m", s = "assumed", l = "Cost of sideways speed", min = 0.0, max = 10000.0 }
+slip_cost = { v = 1500.0, u = "N/m", s = "assumed", l = "Cost of sliding", n = "Counted against a strike that slides along the face while it touches", min = 0.0, max = 100000.0 }
+touchy_cost = { v = 6000.0, u = "N/m", s = "assumed", l = "Cost of uncertain landing", n = "Counted against a strike whose landing moves when it starts ready_error off on every joint", min = 0.0, max = 1000000.0 }
+over_cost = { v = 3000.0, u = "N/rad", s = "assumed", l = "Cost of joint limits", n = "Counted against a strike that passes a joint range", min = 0.0, max = 1000000.0 }
+stop_cost = { v = 40000.0, u = "N/rad", s = "assumed", l = "Cost of own stops", n = "Counted against a strike that runs the arm into itself (contact.*): on the way, in the blow, or right after it", min = 0.0, max = 10000000.0 }
+stop_room = { v = 0.015, u = "rad", s = "assumed", l = "Room to own stops", n = "Room kept to the place where the arm's own parts meet", min = 0.0, max = 0.5 }
+stop_spare = { v = 0.09, u = "rad", s = "assumed", l = "Room after the blow", min = 0.0, max = 0.5 }
+stop_after = { v = 0.045, u = "s", s = "assumed", l = "Looked at after contact", n = "How long after contact a strike is still looked at for that: the pad pushes the shoulder on towards its stop until the fist is off it", min = 0.02, max = 0.2 }
+miss_cost = { v = 20000.0, u = "N/m", s = "assumed", l = "Cost of missing", n = "Counted against a strike that lands off the point", min = 0.0, max = 1000000.0 }
+post_cost = { v = 40000.0, u = "N/m", s = "assumed", l = "Cost near the post", n = "Counted against a strike that comes nearer the post or base than post_gap", min = 0.0, max = 1000000.0 }
+post_gap = { v = 0.015, u = "m", s = "assumed", l = "Room to the post", n = "Room kept between the fist or forearm and the post or base in planned moves", min = 0.0, max = 0.1 }
+draw_min = { v = 0.08, u = "m", s = "assumed", l = "Shortest draw back", n = "Nearest to the face the fist is drawn back to", min = 0.0, max = 0.5 }
+draw_max = { v = 0.34, u = "m", s = "assumed", l = "Longest draw back", n = "Furthest from the face the fist is drawn back to", min = 0.05, max = 1.0 }
+draw_cone = { v = 2.0, u = "", s = "assumed", l = "Draw back, sideways share", n = "How far to the side of the point the fist may be drawn back, as a share of its distance from the face", min = 0.0, max = 5.0 }
+start_margin = { v = 0.05, u = "rad", s = "assumed", l = "Room to joint limits", n = "Drawn-back poses keep this far inside the joint ranges", min = 0.0, max = 0.5 }
+own_share = { v = 0.5, u = "", s = "assumed", l = "Thrown on while above", n = "A strike fitted to a fist that is on its way is used while it gives this share of full_force", min = 0.0, max = 2.0 }
+aim_every = { v = 0.006, u = "s", s = "assumed", l = "Aim update time", n = "In flight the strike is aimed again this often, from where the arm really is, and never before the last answer (aim_time) is in use", min = 0.001, max = 0.5 }
+reach_from = { v = 0.03, u = "m", s = "assumed", l = "Largest planned miss", n = "A planned strike that lands further off than this is not used: the fist is thrown straight at the point instead", min = 0.001, max = 0.3 }
+reach_depth = { v = 0.08, u = "m", s = "assumed", l = "Straight throw depth", n = "Where no planned strike lands, the fist is thrown straight at a point this far behind the face", min = 0.0, max = 0.3 }
+inside = { v = 0.08, u = "m", s = "assumed", l = "Strike aims inside", n = "The plain Strike sends the fist's centre to a point this far behind the face, straight behind where it is", min = 0.01, max = 0.3 }
+press_force = { v = 1000.0, u = "N", s = "assumed", l = "Strike held presses", n = "What a plain Strike that is held down asks for: more than the arm has, so that it pushes with all of it", min = 10.0, max = 5000.0 }
+drive_through = { v = 0.04, u = "s", s = "assumed", l = "Drive on after contact", n = "The arm drives on after contact until the pad has stopped the fist, and no longer than this", min = 0.0, max = 0.3 }
+guard_zone = { v = 0.35, u = "rad", s = "assumed", l = "Braking zone, joint limits", n = "Inside this angle of a range end a joint goes no faster than it can still stop from", min = 0.0, max = 3.0 }
+clearance = { v = 0.03, u = "m", s = "assumed", l = "Room before the pad", n = "Off the face by this much, the fist turns for home after a strike", min = 0.0, max = 0.3 }
+snap_back = { v = 0.05, u = "m", s = "assumed", l = "Snap back distance", n = "After a strike the fist first comes straight back from where it touched, towards a point this far off the face", min = 0.0, max = 0.3 }
+queue = { v = 20.0, u = "", s = "assumed", l = "Hits that may wait", n = "Strikes asked for while one is on wait their turn, up to this many", min = 1.0, max = 50.0 }
+min_runup = { v = 0.08, u = "m", s = "assumed", l = "Shortest run-up", n = "With less room than this in front of the face the arm draws back before it strikes", min = 0.0, max = 0.5 }
+ready_error = { v = 0.03, u = "rad", s = "assumed", l = "Start pose tolerance", n = "A drawn-back pose counts as reached within this angle on every joint", min = 0.001, max = 0.5 }
+ready_speed = { v = 1.0, u = "rad/s", s = "assumed", l = "Start speed tolerance", n = "and below this joint speed", min = 0.01, max = 50.0 }
+answer_wait = { v = 0.12, u = "s", s = "assumed", l = "Longest wait for plan", n = "While the helper process is not up yet, the engine works a strike out itself after this long", min = 0.0, max = 5.0 }
+ready_stuck = { v = 0.3, u = "s", s = "assumed", l = "Stuck start pose time", n = "When the arm has got no nearer to a start pose for this long it throws from where it is", min = 0.05, max = 10.0 }
+ready_timeout = { v = 0.6, u = "s", s = "assumed", l = "Longest wait, plan", n = "A plan that has not come by then is worked out by the engine itself. A start pose is waited for four times as long at the most", min = 0.1, max = 10.0 }
+
+[punch]
+plan_time = { v = 0.015, u = "s", s = "assumed", l = "Time to plan punch", n = "Working a named punch out takes this long of the arm's time", min = 0.0, max = 0.5 }
+late = { v = 0.08, u = "s", s = "assumed", l = "Punch missed after", n = "A punch that has not touched this long after it was to land is a miss", min = 0.01, max = 1.0 }
+longest = { v = 2.5, u = "s", s = "assumed", l = "Longest punch", n = "A punch whose way would take longer than this is not thrown: the motors have not enough torque for it", min = 0.1, max = 60.0 }
+full_share = { v = 0.6, u = "", s = "assumed", l = "Weakest full punch", n = "At a pad a little too far off a jab or a straight lands slower, or its elbow would run past straight before the pad has stopped it, but no slower than this share of its free speed", min = 0.0, max = 1.0 }
+stretch_share = { v = 0.3, u = "", s = "assumed", l = "Too far under", n = "and where the pad could stop it from less than this share only, it is too far off for that punch and is not thrown", min = 0.0, max = 1.0 }
+air_bend = { v = 0.3, u = "rad", s = "assumed", l = "Elbow bent, air punch", min = 0.05, max = 2.0 }
+air_deep = { v = 0.03, u = "m", s = "assumed", l = "Through the pad", n = "A punch that cannot land is thrown where the pad is not. Where there is no such way it may brush the pad, but go no deeper into it than this", min = 0.0, max = 0.3 }
+home_bow = { v = 1.0, u = "", s = "assumed", l = "Way home, bow", n = "After the blow the fist goes back to where it began in one bow: how far it goes on the way off the face before it has turned, as a share of the distance", min = 0.0, max = 3.0 }
+home_turn = { v = 0.3, u = "", s = "assumed", l = "Way home, turned", min = 0.0, max = 5.0 }
+push_bend = { v = 1.1, u = "rad", s = "assumed", l = "Elbow bent for Strike", n = "Strike goes for the middle of a pad the fist is not in front of. Where the elbow would be bent by less than this there it goes for a spot so much nearer the shoulder", min = 0.0, max = 2.4 }
+join_from = { v = 0.12, u = "rad", s = "assumed", l = "Way home fits within", n = "A joint that the pad has left further than this from where that way begins: another is worked out from where the arm is", min = 0.0, max = 1.0 }
+join = { v = 0.05, u = "s", s = "assumed", l = "Joins its way within", n = "The way home is worked out while the punch is in flight, from about where the pad will stop it. What that was out by is put right over this time", min = 0.005, max = 0.5 }
+detour = { v = 1.25, u = "", s = "assumed", l = "Longest way round", n = "A pose that a punch passes on its way into the pull-back is left out where it makes that way this many times longer: the arm comes from somewhere else than guard", min = 1.0, max = 5.0 }
+swing_turn = { v = 0.3, u = "rad", s = "assumed", l = "Swing turned in", n = "A swing ends this much off its own direction at the most to meet a pad that faces another way", min = 0.0, max = 1.5 }
+bag_turn = { v = 0.85, u = "rad", s = "assumed", l = "Swing turned in, bag", n = "On the heavy bag a swing that finds no side of it may be turned in this far", min = 0.0, max = 1.5 }
+bag_wait = { v = 1.2, u = "s", s = "assumed", l = "Wait for the bag", n = "A heavy bag that has swung out of reach of a punch is waited for this long, about half a swing", min = 0.0, max = 10.0 }
+bag_far = { v = 0.01, u = "m", s = "assumed", l = "Bag away from", n = "A jab or a straight waits for a swinging bag that would be this much further off than the punch lands by itself: it has no reach to spare", min = 0.0, max = 0.3 }
+bag_near = { v = 0.0, u = "m", s = "assumed", l = "Bag back within", n = "It counts as back when it is no further from the shoulder than the punch's own pad and this", min = -0.3, max = 0.3 }
+rehearse_after = { v = 0.5, u = "s", s = "assumed", l = "Looks ahead after", n = "Once the arm has stood still for this long, the named punches are thrown by a second arm nobody sees, one by one, to say whether each will land and what it gives", min = 0.0, max = 60.0 }
+torque_share = { v = 0.95, u = "", s = "assumed", l = "Torque a punch plans", n = "Share of each motor's torque the timing of a punch counts on. The rest keeps the arm on its path", min = 0.2, max = 1.0 }
+behind = { v = 0.001, u = "s", s = "assumed", l = "Behind its path by", n = "An arm further behind the path of its punch than this has the path wait for it, so it comes later and keeps its form", min = 0.0, max = 0.1 }
+wait = { v = 0.008, u = "s", s = "assumed", l = "Path waits over", n = "The path slows down by as much as the arm is further behind, as a share of this", min = 0.001, max = 1.0 }
+lost = { v = 0.35, u = "rad", s = "assumed", l = "Path given up at", n = "An arm on its way home that is this far off its path is held by something: it goes on as after any other move, round what is there", min = 0.05, max = 3.0 }
+early = { v = 0.01, u = "s", s = "assumed", l = "Brush before the blow", n = "A touch of the pad longer than this before the punch is due is no blow yet: the arm has brushed it on the way", min = 0.0, max = 0.5 }
+power_share = { v = 0.9, u = "", s = "assumed", l = "Power a punch plans", n = "Share of a hard power limit the timing of a punch counts on. The firmware's own power budget it uses in full", min = 0.2, max = 1.0 }
+step = { v = 0.022, u = "rad", s = "assumed", l = "Path step", n = "A path is worked out in steps of this size", min = 0.002, max = 0.1 }
+knots = { v = 40.0, u = "", s = "assumed", l = "Poses per throw", n = "Poses the way of the fist is drawn from", min = 8.0, max = 400.0 }
+smooth = { v = 0.08, u = "rad", s = "assumed", l = "Path smoothing", n = "Every path is evened out over this much to either side, so that no torque has to jump", min = 0.0, max = 0.5 }
+turn = { v = 0.3, u = "rad", s = "assumed", l = "Rounding of a turn", n = "and over this much where it turns round: the pull-back runs into the throw without a stop", min = 0.02, max = 1.0 }
+weight_pitch = { v = 1.0, u = "", s = "assumed", l = "Path weight, pitch", n = "What a radian of this joint counts for in the length of a path, about as the root of its inertia", min = 0.1, max = 10.0 }
+weight_abduction = { v = 1.0, u = "", s = "assumed", l = "Path weight, abduction", n = "The same for abduction", min = 0.1, max = 10.0 }
+weight_rotation = { v = 0.6, u = "", s = "assumed", l = "Path weight, rotation", n = "The same for rotation", min = 0.1, max = 10.0 }
+weight_elbow = { v = 0.8, u = "", s = "assumed", l = "Path weight, elbow", n = "The same for the elbow", min = 0.1, max = 10.0 }
+range_room = { v = 0.05, u = "rad", s = "assumed", l = "Punch range room", n = "A punch keeps this far inside the joint ranges", min = 0.0, max = 0.5 }
+room = { v = 0.006, u = "m", s = "assumed", l = "Room beside a punch", n = "The way into a pull-back and the way home keep this far off the pad, the post and the base. Where the straight way does not, the arm goes round", min = 0.0, max = 0.1 }
+before = { v = 0.12, u = "m", s = "assumed", l = "Strike from before", n = "Where a plain Strike has no straight way to the pad, the arm goes to a place this far in front of the face first, and through it without a stop", min = 0.02, max = 0.4 }
+near = { v = 0.004, u = "m", s = "assumed", l = "Counts as there", n = "A spot of the pad the fist cannot get this near to is out of reach", min = 0.0005, max = 0.05 }
+landing = { v = 0.04, u = "m", s = "assumed", l = "Landing zone", n = "While the fist is further than this from where it lands, nothing of the arm may touch the pad, the post or the base", min = 0.0, max = 0.2 }
+over_range = { v = 0.2, u = "rad", s = "assumed", l = "Cut to range", n = "Where the way of a punch at a pad that was moved would leave a joint's range by up to this much, the joint stays at its range end meanwhile. More than that is out of reach", min = 0.0, max = 1.0 }
+still = { v = 0.3, u = "rad/s", s = "assumed", l = "Counts as still", n = "An arm slower than this starts a punch as from rest", min = 0.0, max = 5.0 }
+brake = { v = 90.0, u = "rad/s^2", s = "assumed", l = "Turn off a motion", n = "An arm that is on its way somewhere goes on that way for as long as it would need to stop at this rate, and turns into the punch from there. Longer where the motors cannot do that", min = 5.0, max = 1000.0 }
+through = { v = 0.08, u = "m", s = "assumed", l = "Punch drives on", n = "A punch goes on into the pad the way it came in, for no more than this", min = 0.005, max = 0.3 }
+bend_left = { v = 0.12, u = "rad", s = "assumed", l = "Elbow bend kept", n = "and no further than the elbow is still bent by this much. A straight punch is thrown no harder than the pad can stop by then: faster, its elbow would run past straight", min = 0.0, max = 1.0 }
+slant = { v = 0.7, u = "rad", s = "assumed", l = "Flattest way in", n = "The fist turns in at the end so far that it meets the face within this angle of its normal", min = 0.05, max = 1.5 }
+swivel_most = { v = 1.6, u = "rad", s = "assumed", l = "Elbow off its place", n = "At a pad that was moved the elbow is swung at most this far from where the punch has it, to stay inside the joint ranges", min = 0.05, max = 3.1 }
+room_to_open = { v = 0.9, u = "rad", s = "assumed", l = "Elbow left to open", n = "A punch with no pull-back is thrown from where the arm is while the elbow has this much left to open. If not, by way of guard", min = 0.0, max = 2.0 }
+off_line = { v = 0.6, u = "rad", s = "assumed", l = "Off the line", n = "and while its way to the pad is within this angle of the way from guard", min = 0.0, max = 3.0 }
+
+[route]
+room = { v = 0.008, u = "m", s = "assumed", l = "Room at the ends", n = "Room kept between the fist or forearm and the post or base when the arm picks its own way", min = 0.0, max = 0.1 }
+way_room = { v = 0.025, u = "m", s = "assumed", l = "Room on the way", n = "and on the way, away from its two ends", min = 0.0, max = 0.1 }
+leave = { v = 0.08, u = "m/rad", s = "assumed", l = "Extra room per turn", n = "A move that starts or ends nearer than way_room gains this much room for each radian of the joint that turns most", min = 0.0, max = 1.0 }
+near = { v = 0.25, u = "rad", s = "assumed", l = "Waypoint tolerance", n = "A pose on the way counts as passed within this angle on every joint", min = 0.01, max = 1.0 }
+caught = { v = 0.06, u = "s", s = "assumed", l = "Stuck after", n = "Held against the post or base for this long, the arm steps off it and looks for another way", min = 0.01, max = 5.0 }
+tries = { v = 4.0, u = "", s = "assumed", l = "Ways tried", n = "Ways tried for one goal before the arm stops there and says what is in the way", min = 0.0, max = 100.0 }
+every = { v = 0.02, u = "s", s = "assumed", l = "Looks again every", n = "How often the way is looked at again while a drag moves the goal", min = 0.002, max = 1.0 }
+
+[power]
+budget_real = { v = 2000.0, u = "W", s = "assumed", l = "Firmware budget, Real supply", n = "A power budget the controller keeps to with the real supply on", min = 100.0, max = 100000.0 }
+budget_margin = { v = 0.0, u = "", s = "assumed", l = "Budget margin", n = "Share of the budget held back on top. The budget itself already leaves room to the supply's limit", min = 0.0, max = 0.9 }
+brake_band = { v = 20.0, u = "W", s = "assumed", l = "Braking spared above", n = "A power limit cuts the joints that drive and spares those that brake. Between no power and this much taken out of the motion a joint passes from the one to the other smoothly, or a joint that turns round would be cut and spared by turns on every step", min = 0.1, max = 1000.0 }
+heat_floor = { v = 0.2, u = "", s = "assumed", l = "Torque left when hot", n = "With the heat cutoff on, torque falls from full at control.t_hold to this share at the motor's fault temperature", min = 0.0, max = 1.0 }
+after_trip_share = { v = 0.6, u = "", s = "assumed", l = "Power after a trip", n = "After a supply trip the arm comes back drawing no more than this share of the supply's limit", min = 0.1, max = 1.0 }
+after_trip_time = { v = 3.0, u = "s", s = "assumed", l = "Time at that power", n = "for this long", min = 0.0, max = 60.0 }

@@ -1,0 +1,85 @@
+#stage { position: absolute; inset: 0; overflow: hidden; background: #111417; min-width: 0; min-height: 0; }
+#gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+#stage:not(.up) > * { opacity: .011; }
+#stage > * { transition: opacity .25s; }
+#stage:not(.up)::before { content: "Starting"; position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink-2); font-size: max(11px, calc(var(--u) * 1.6)); }
+#lines, #overlay, #hud { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: hidden; }
+#hud > * { pointer-events: auto; }
+#lines line { stroke: #c5ced7; stroke-opacity: .55; stroke-width: 1.2; }
+#lines circle { fill: #e4eaef; fill-opacity: .95; }
+#lines .lead { stroke: var(--act); stroke-opacity: 1; stroke-width: 1.5; }
+#lines .gap { stroke: var(--act); stroke-opacity: .9; stroke-width: 1.5; stroke-dasharray: 5 4; }
+
+.tag {
+  pointer-events: auto; border: 0; font-family: inherit;
+  position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: calc(var(--u) * 0.7); height: calc(var(--u) * 2.5); padding: 0 calc(var(--u) * 0.9);
+  border-radius: calc(var(--u) * 1.3); background: rgb(16 20 25 / .8); color: var(--ink); font-size: max(11px, calc(var(--u) * 1.3)); white-space: nowrap; will-change: transform;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / .09);
+}
+.tag .t { color: var(--ink-2); }
+.tag .heat { width: calc(var(--u) * 0.9); height: calc(var(--u) * 0.9); border-radius: calc(var(--u) * 0.3); flex: none; }
+.tag .word { margin-right: calc(var(--u) * -0.3); }
+.tag .also { display: none; width: calc(var(--u) * 0.6); height: calc(var(--u) * 0.6); border-radius: 50%; background: var(--why); }
+.tag.limited .also { display: block; }
+.tag.over { box-shadow: 0 0 0 1.5px var(--hot), 0 0 calc(var(--u) * 1.6) rgb(224 32 28 / .55); }
+.tag.over .t { font-weight: 600; }
+.padtag { transition: opacity .15s; }
+.padtag .t { color: var(--act); }
+.tag:hover, .padtag.on { background: var(--raised-2); }
+
+.chip {
+  position: absolute; left: 0; top: 0; padding: calc(var(--u) * 0.4) calc(var(--u) * 1.2); border-radius: calc(var(--u) * 1.4); background: rgb(12 15 18 / .92); color: var(--ink);
+  box-shadow: 0 0 0 1.5px var(--act); font-size: max(11px, calc(var(--u) * 1.4)); font-weight: 600; white-space: nowrap; transition: opacity .3s; will-change: transform;
+}
+.grab-tag { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: calc(var(--u) * 0.5); padding: 0 calc(var(--u) * 0.9) 0 calc(var(--u) * 0.7); height: calc(var(--u) * 2.3); border-radius: calc(var(--u) * 1.2); background: rgb(12 15 18 / .88); box-shadow: 0 0 0 1px var(--act); font-size: max(11px, calc(var(--u) * 1.3)); font-weight: 600; }
+.grab-tag { opacity: .72; transition: opacity .12s; }
+.grab-tag.few { display: none; }
+.grab-tag.hot { opacity: 1; background: var(--act-deep); }
+.grab-tag svg { width: calc(var(--u) * 1.5); height: calc(var(--u) * 1.5); color: var(--act); }
+.aim-tag { position: absolute; left: 0; top: 0; padding: calc(var(--u) * 0.2) calc(var(--u) * 0.9); border-radius: calc(var(--u) * 0.6); background: rgb(12 15 18 / .9); font-size: max(11px, calc(var(--u) * 1.3)); white-space: nowrap; color: var(--ink-2); }
+.aim-tag b { color: var(--ink); font-size: max(11px, calc(var(--u) * 1.6)); font-weight: 600; }
+.aim-tag p { margin: 0; display: flex; align-items: center; gap: calc(var(--u) * .7); }
+.aim-tag p + p { font-size: max(11px, calc(var(--u) * 1.2)); }
+.chip.gone, .chip.off { opacity: 0; }
+
+.say { position: absolute; left: 0; top: 0; padding: calc(var(--u) * 0.3) calc(var(--u) * 0.9); border-radius: calc(var(--u) * 0.6); background: rgb(16 20 25 / .88); font-size: max(11px, calc(var(--u) * 1.3)); white-space: pre; }
+
+.lag { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: calc(var(--u) * 0.6); height: calc(var(--u) * 2.3); padding: 0 calc(var(--u) * 0.8); border-radius: calc(var(--u) * 1.2); background: rgb(12 15 18 / .9); box-shadow: 0 0 0 1px var(--act); font-size: max(11px, calc(var(--u) * 1.3)); font-weight: 600; white-space: nowrap; }
+
+.toast { position: absolute; transform: translate(-50%, -50%); padding: calc(var(--u) * 0.6) calc(var(--u) * 1.4); border-radius: calc(var(--u) * 1.6); background: rgb(16 20 25 / .9); font-size: max(11px, calc(var(--u) * 1.5)); font-weight: 600; opacity: 0; white-space: nowrap; }
+.toast.on { animation: toast 1.7s; }
+@keyframes toast { 0% { opacity: 0; } 7%, 75% { opacity: 1; } 100% { opacity: 0; } }
+
+.pop-force { position: absolute; transform: translate(-50%, -50%); font-size: calc(var(--u) * 4.4); font-weight: 600; color: var(--hit); opacity: 0; white-space: nowrap; text-shadow: 0 2px calc(var(--u) * 1.8) rgb(0 0 0 / .65); }
+.pop-force span { font-size: calc(var(--u) * 2.2); margin-left: calc(var(--u) * 0.6); font-weight: 400; }
+.pop-force small { font-size: max(11px, calc(var(--u) * 2)); margin-left: calc(var(--u) * 1); font-weight: 400; opacity: .85; }
+.pop-force.on { animation: force 1.5s var(--ease); }
+@keyframes force { 0% { opacity: 0; transform: translate(-50%, -20%) scale(.7); } 9% { opacity: 1; transform: translate(-50%, -50%) scale(1.06); } 16% { transform: translate(-50%, -50%) scale(1); } 70% { opacity: 1; transform: translate(-50%, -55%); } 100% { opacity: 0; transform: translate(-50%, -85%); } }
+
+.viewbox { position: absolute; right: calc(var(--u) * 1.4); top: calc(var(--u) * 1.4); width: calc(var(--u) * 11.6); display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 1.2); }
+.cube-space { width: calc(var(--u) * 4.6); height: calc(var(--u) * 4.6); perspective: calc(var(--u) * 30); margin-top: calc(var(--u) * 0.8); }
+.cube { width: calc(var(--u) * 4.6); height: calc(var(--u) * 4.6); position: relative; transform-style: preserve-3d; }
+.cube button {
+  position: absolute; inset: 0; border: 1px solid rgb(255 255 255 / .28); background: rgb(48 58 69 / .94); color: var(--ink); padding: 0;
+  font-size: max(11px, calc(var(--u) * 1.2)); backface-visibility: hidden;
+}
+.cube button:hover { background: var(--act); color: var(--act-ink); }
+.views { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 0.3); width: 100%; }
+.views button { height: calc(var(--u) * 2.2); border: 0; border-radius: calc(var(--u) * 0.5); background: rgb(16 20 25 / .62); color: var(--ink-2); font-size: max(11px, calc(var(--u) * 1.25)); }
+.views button:hover { background: var(--raised-2); color: var(--ink); }
+.padtag.away { opacity: 0; pointer-events: none; }
+
+/* a film is being made: the whole picture as it goes into the file, and nothing over it */
+#stage.studio > :not(#gl):not(.filming) { display: none; }
+#stage.studio #gl { object-fit: contain; pointer-events: none; }
+#stage.studio::after { display: none; }
+.filming { position: absolute; left: 50%; bottom: calc(var(--u) * 1.4); transform: translateX(-50%); display: flex; align-items: center; gap: calc(var(--u) * 1.2); padding: calc(var(--u) * 0.6) calc(var(--u) * 0.8) calc(var(--u) * 0.6) calc(var(--u) * 1.4); border-radius: calc(var(--u) * 0.9); background: rgb(16 20 25 / .9); box-shadow: 0 0 0 1px var(--line-2); font-size: max(11px, calc(var(--u) * 1.4)); white-space: nowrap; }
+
+/* What the fist presses with, beside it */
+.push-tag { position: absolute; left: 0; top: 0; padding: calc(var(--u) * 0.5) calc(var(--u) * 1.1) calc(var(--u) * 0.8); border-radius: calc(var(--u) * 0.9); background: rgb(12 16 20 / .88); box-shadow: 0 0 0 1.5px var(--act); white-space: nowrap; pointer-events: none; min-width: calc(var(--u) * 9); text-align: center; }
+.push-tag b { font-size: calc(var(--u) * 3.4); line-height: 1.1; font-weight: 600; color: var(--ink); }
+.push-tag small { font-size: max(11px, calc(var(--u) * 1.7)); margin-left: .25em; color: var(--ink-2); }
+.push-tag .meter { height: calc(var(--u) * 0.5); }
+.tag .padlock svg { width: calc(var(--u) * 1.4); height: calc(var(--u) * 1.4); } .tag .padlock { color: var(--act); }
+.tag .padlock[hidden] { display: none; }
+.tag.locked { box-shadow: 0 0 0 1.5px var(--act); }

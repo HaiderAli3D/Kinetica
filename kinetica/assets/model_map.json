@@ -1,0 +1,768 @@
+{
+ "simulated": true,
+ "note": "Written by kinetica/tools/placeholders.py: made-up shapes, not a real arm",
+ "source": "placeholders",
+ "frame": "each mesh is in its body's own frame (zero pose, axes as the world: x right, y forward, z up), metres",
+ "tools": {
+  "plain": [
+   "plain_fist"
+  ],
+  "gauntlet": [
+   "gauntlet_fist"
+  ]
+ },
+ "default_tool": "plain",
+ "joint_check": {
+  "ok": true,
+  "problems": []
+ },
+ "stale": null,
+ "totals": {
+  "files": 16,
+  "triangles": 4600,
+  "bytes": 158160
+ },
+ "bodies": {
+  "base": {
+   "meshes": [
+    {
+     "name": "BASE",
+     "file": "meshes/BASE.glb",
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "color": "#8b919b",
+     "metallic": 0.4,
+     "roughness": 0.5,
+     "triangles": 12,
+     "vertices": 24,
+     "bytes": 1648,
+     "bounds": [
+      [
+       -0.6000000238418579,
+       -0.30000001192092896,
+       -0.8799999952316284
+      ],
+      [
+       0.0,
+       0.30000001192092896,
+       -0.8500000238418579
+      ]
+     ],
+     "kind": "frame",
+     "title": "Base",
+     "material": "placeholder",
+     "tool": null,
+     "joint": null,
+     "mass": 5.0,
+     "com": [
+      -0.3,
+      0.0,
+      -0.865
+     ]
+    },
+    {
+     "name": "post",
+     "file": "meshes/post.glb",
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "color": "#8b919b",
+     "metallic": 0.4,
+     "roughness": 0.5,
+     "triangles": 12,
+     "vertices": 24,
+     "bytes": 1664,
+     "bounds": [
+      [
+       -0.3449999988079071,
+       -0.04500000178813934,
+       -0.8500000238418579
+      ],
+      [
+       -0.2549999952316284,
+       0.04500000178813934,
+       0.18000000715255737
+      ]
+     ],
+     "kind": "frame",
+     "title": "Post",
+     "material": "placeholder",
+     "tool": null,
+     "joint": null,
+     "mass": 5.0,
+     "com": [
+      -0.3,
+      0.0,
+      -0.335
+     ]
+    },
+    {
+     "name": "shoulder_mount",
+     "file": "meshes/shoulder_mount.glb",
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "color": "#2f343c",
+     "metallic": 0.0,
+     "roughness": 0.75,
+     "triangles": 12,
+     "vertices": 24,
+     "bytes": 1700,
+     "bounds": [
+      [
+       -0.2549999952316284,
+       -0.054999999701976776,
+       -0.054999999701976776
+      ],
+      [
+       -0.1525000035762787,
+       0.054999999701976776,
+       0.054999999701976776
+      ]
+     ],
+     "kind": "printed",
+     "title": "Shoulder mount",
+     "material": "placeholder",
+     "tool": null,
+     "joint": null,
+     "mass": 0.4,
+     "com": [
+      -0.20375,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "pitch_motor",
+     "file": "meshes/pitch_motor.glb",
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "color": "#e08a70",
+     "metallic": 0.3,
+     "roughness": 0.5,
+     "triangles": 448,
+     "vertices": 450,
+     "bytes": 14544,
+     "bounds": [
+      [
+       -0.1525000035762787,
+       -0.054999999701976776,
+       -0.054999999701976776
+      ],
+      [
+       -0.08749999850988388,
+       0.054999999701976776,
+       0.054999999701976776
+      ]
+     ],
+     "kind": "motor",
+     "title": "Pitch motor",
+     "material": "placeholder",
+     "tool": null,
+     "joint": "pitch",
+     "mass": 1.1,
+     "com": [
+      -0.12,
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  "bracket_a": {
+   "meshes": [
+    {
+     "name": "bracket_a",
+     "file": "meshes/bracket_a.glb",
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "color": "#2f343c",
+     "metallic": 0.0,
+     "roughness": 0.75,
+     "triangles": 236,
+     "vertices": 250,
+     "bytes": 8460,
+     "bounds": [
+      [
+       -0.08749999850988388,
+       -0.04399999976158142,
+       -0.04399999976158142
+      ],
+      [
+       -0.04399999976158142,
+       0.04399999976158142,
+       0.04399999976158142
+      ]
+     ],
+     "kind": "printed",
+     "title": "Bracket A",
+     "material": "placeholder",
+     "tool": null,
+     "joint": null,
+     "mass": 0.18,
+     "com": [
+      -0.06852,
+      -0.00528,
+      0.0
+     ]
+    },
+    {
+     "name": "abduction_motor",
+     "file": "meshes/abduction_motor.glb",
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "color": "#d9b45a",
+     "metallic": 0.3,
+     "roughness": 0.5,
+     "triangles": 448,
+     "vertices": 450,
+     "bytes": 14556,
+     "bounds": [
+      [
+       -0.054999999701976776,
+       -0.042500000447034836,
+       -0.054999999701976776
+      ],
+      [
+       0.054999999701976776,
+       0.02250000089406967,
+       0.054999999701976776
+      ]
+     ],
+     "kind": "motor",
+     "title": "Abduction motor",
+     "material": "placeholder",
+     "tool": null,
+     "joint": "abduction",
+     "mass": 1.1,
+     "com": [
+      0.0,
+      -0.01,
+      0.0
+     ]
+    }
+   ]
+  },
+  "bracket_b": {
+   "meshes": [
+    {
+     "name": "bracket_b",
+     "file": "meshes/bracket_b.glb",
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "color": "#2f343c",
+     "metallic": 0.0,
+     "roughness": 0.75,
+     "triangles": 248,
+     "vertices": 268,
+     "bytes": 8964,
+     "bounds": [
+      [
+       -0.04399999976158142,
+       -0.032999999821186066,
+       -0.09749999642372131
+      ],
+      [
+       0.04399999976158142,
+       0.03750000149011612,
+       0.04399999976158142
+      ]
+     ],
+     "kind": "printed",
+     "title": "Bracket B",
+     "material": "placeholder",
+     "tool": null,
+     "joint": null,
+     "mass": 0.3,
+     "com": [
+      0.0,
+      0.02248,
+      -0.04266
+     ]
+    },
+    {
+     "name": "rotation_motor",
+     "file": "meshes/rotation_motor.glb",
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "color": "#62c3a2",
+     "metallic": 0.3,
+     "roughness": 0.5,
+     "triangles": 448,
+     "vertices": 450,
+     "bytes": 14556,
+     "bounds": [
+      [
+       -0.054999999701976776,
+       -0.054999999701976776,
+       -0.16249999403953552
+      ],
+      [
+       0.054999999701976776,
+       0.054999999701976776,
+       -0.09749999642372131
+      ]
+     ],
+     "kind": "motor",
+     "title": "Rotation motor",
+     "material": "placeholder",
+     "tool": null,
+     "joint": "rotation",
+     "mass": 1.1,
+     "com": [
+      0.0,
+      0.0,
+      -0.13
+     ]
+    }
+   ]
+  },
+  "upper_arm": {
+   "meshes": [
+    {
+     "name": "top_adapter",
+     "file": "meshes/top_adapter.glb",
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "color": "#2f343c",
+     "metallic": 0.0,
+     "roughness": 0.75,
+     "triangles": 224,
+     "vertices": 226,
+     "bytes": 7820,
+     "bounds": [
+      [
+       -0.04399999976158142,
+       -0.04399999976158142,
+       -0.17749999463558197
+      ],
+      [
+       0.04399999976158142,
+       0.04399999976158142,
+       -0.16249999403953552
+      ]
+     ],
+     "kind": "printed",
+     "title": "Upper flange",
+     "material": "placeholder",
+     "tool": null,
+     "joint": null,
+     "mass": 0.1,
+     "com": [
+      0.0,
+      0.0,
+      -0.17
+     ]
+    },
+    {
+     "name": "upper_extrusion",
+     "file": "meshes/upper_extrusion.glb",
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "color": "#b9bec7",
+     "metallic": 0.6,
+     "roughness": 0.4,
+     "triangles": 224,
+     "vertices": 226,
+     "bytes": 7836,
+     "bounds": [
+      [
+       -0.019999999552965164,
+       -0.019999999552965164,
+       -0.30250000953674316
+      ],
+      [
+       0.019999999552965164,
+       0.019999999552965164,
+       -0.16249999403953552
+      ]
+     ],
+     "kind": "extrusion",
+     "title": "Upper arm tube",
+     "material": "placeholder",
+     "tool": null,
+     "joint": null,
+     "mass": 0.12,
+     "com": [
+      0.0,
+      0.0,
+      -0.2325
+     ]
+    },
+    {
+     "name": "elbow_mount",
+     "file": "meshes/elbow_mount.glb",
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "color": "#2f343c",
+     "metallic": 0.0,
+     "roughness": 0.75,
+     "triangles": 12,
+     "vertices": 24,
+     "bytes": 1692,
+     "bounds": [
+      [
+       -0.032499998807907104,
+       -0.027499999850988388,
+       -0.3160000145435333
+      ],
+      [
+       0.032499998807907104,
+       0.027499999850988388,
+       -0.2750000059604645
+      ]
+     ],
+     "kind": "printed",
+     "title": "Elbow housing",
+     "material": "placeholder",
+     "tool": null,
+     "joint": null,
+     "mass": 0.15,
+     "com": [
+      0.0,
+      0.0,
+      -0.2955
+     ]
+    },
+    {
+     "name": "elbow_motor",
+     "file": "meshes/elbow_motor.glb",
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "color": "#6aa9e9",
+     "metallic": 0.3,
+     "roughness": 0.5,
+     "triangles": 448,
+     "vertices": 450,
+     "bytes": 14544,
+     "bounds": [
+      [
+       -0.032499998807907104,
+       -0.054999999701976776,
+       -0.41499999165534973
+      ],
+      [
+       0.032499998807907104,
+       0.054999999701976776,
+       -0.3050000071525574
+      ]
+     ],
+     "kind": "motor",
+     "title": "Elbow motor",
+     "material": "placeholder",
+     "tool": null,
+     "joint": "elbow",
+     "mass": 1.1,
+     "com": [
+      0.0,
+      0.0,
+      -0.36
+     ]
+    }
+   ]
+  },
+  "forearm": {
+   "meshes": [
+    {
+     "name": "forearm_adapter",
+     "file": "meshes/forearm_adapter.glb",
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "color": "#2f343c",
+     "metallic": 0.0,
+     "roughness": 0.75,
+     "triangles": 248,
+     "vertices": 270,
+     "bytes": 9028,
+     "bounds": [
+      [
+       -0.01600000075995922,
+       -0.03849999979138374,
+       -0.0820000022649765
+      ],
+      [
+       0.04749999940395355,
+       0.03849999979138374,
+       0.03849999979138374
+      ]
+     ],
+     "kind": "printed",
+     "title": "Forearm bracket",
+     "material": "placeholder",
+     "tool": null,
+     "joint": null,
+     "mass": 0.17,
+     "com": [
+      0.03442,
+      0.0,
+      -0.02527
+     ]
+    },
+    {
+     "name": "fore_extrusion",
+     "file": "meshes/fore_extrusion.glb",
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "color": "#b9bec7",
+     "metallic": 0.6,
+     "roughness": 0.4,
+     "triangles": 224,
+     "vertices": 226,
+     "bytes": 7828,
+     "bounds": [
+      [
+       -0.01600000075995922,
+       -0.01600000075995922,
+       -0.24500000476837158
+      ],
+      [
+       0.01600000075995922,
+       0.01600000075995922,
+       -0.07500000298023224
+      ]
+     ],
+     "kind": "extrusion",
+     "title": "Forearm tube",
+     "material": "placeholder",
+     "tool": null,
+     "joint": null,
+     "mass": 0.12,
+     "com": [
+      0.0,
+      0.0,
+      -0.16
+     ]
+    },
+    {
+     "name": "plain_fist",
+     "file": "meshes/plain_fist.glb",
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "color": "#2f343c",
+     "metallic": 0.0,
+     "roughness": 0.75,
+     "triangles": 672,
+     "vertices": 676,
+     "bytes": 21308,
+     "bounds": [
+      [
+       -0.05000000074505806,
+       -0.05000000074505806,
+       -0.3700000047683716
+      ],
+      [
+       0.05000000074505806,
+       0.05000000074505806,
+       -0.24500000476837158
+      ]
+     ],
+     "kind": "printed",
+     "title": "Plain fist",
+     "material": "placeholder",
+     "tool": "plain",
+     "joint": null,
+     "mass": 0.5,
+     "com": [
+      0.0,
+      0.0,
+      -0.31484
+     ]
+    },
+    {
+     "name": "gauntlet_fist",
+     "file": "meshes/gauntlet_fist.glb",
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "color": "#2f343c",
+     "metallic": 0.0,
+     "roughness": 0.75,
+     "triangles": 684,
+     "vertices": 702,
+     "bytes": 22012,
+     "bounds": [
+      [
+       -0.05000000074505806,
+       -0.04500000178813934,
+       -0.38499999046325684
+      ],
+      [
+       0.05000000074505806,
+       0.04500000178813934,
+       -0.24500000476837158
+      ]
+     ],
+     "kind": "printed",
+     "title": "Gauntlet fist",
+     "material": "placeholder",
+     "tool": "gauntlet",
+     "joint": null,
+     "mass": 0.55,
+     "com": [
+      0.0,
+      0.0,
+      -0.31933
+     ]
+    }
+   ]
+  }
+ },
+ "unassigned": []
+}

@@ -1,0 +1,125 @@
+{
+ "none": {
+  "kind": "none",
+  "pos": [
+   0.0,
+   0.68,
+   0.0
+  ],
+  "normal": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "half_size": 0.15,
+  "k": 0.0,
+  "n_exp": 1.5,
+  "damping": 0.0,
+  "bag_mass": 30.0,
+  "bag_length": 1.0,
+  "stop_distance": null
+ },
+ "firm_bag_5cm": {
+  "kind": "pad",
+  "pos": [
+   0.0,
+   0.68,
+   0.0
+  ],
+  "normal": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "half_size": 0.15,
+  "k": 60000.0,
+  "n_exp": 1.5,
+  "damping": 0.2,
+  "thickness": 0.1,
+  "bag_mass": 30.0,
+  "bag_length": 1.0,
+  "stop_distance": null
+ },
+ "soft_pad_10cm": {
+  "kind": "pad",
+  "pos": [
+   0.0,
+   0.68,
+   0.0
+  ],
+  "normal": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "half_size": 0.15,
+  "k": 10000.0,
+  "n_exp": 1.5,
+  "damping": 0.2,
+  "thickness": 0.17,
+  "bag_mass": 30.0,
+  "bag_length": 1.0,
+  "stop_distance": null
+ },
+ "heavy_bag": {
+  "kind": "bag",
+  "pos": [
+   0.0,
+   0.68,
+   0.0
+  ],
+  "normal": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "half_size": 0.15,
+  "k": 60000.0,
+  "n_exp": 1.5,
+  "damping": 0.2,
+  "thickness": 0.3,
+  "bag_mass": 30.0,
+  "bag_length": 1.0,
+  "stop_distance": null
+ },
+ "legacy_5cm": {
+  "kind": "legacy_spring",
+  "pos": [
+   0.0,
+   0.68,
+   0.0
+  ],
+  "normal": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "half_size": 0.15,
+  "k": 0.0,
+  "n_exp": 1.0,
+  "damping": 0.0,
+  "bag_mass": 30.0,
+  "bag_length": 1.0,
+  "stop_distance": 0.05
+ },
+ "legacy_10cm": {
+  "kind": "legacy_spring",
+  "pos": [
+   0.0,
+   0.68,
+   0.0
+  ],
+  "normal": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "half_size": 0.15,
+  "k": 0.0,
+  "n_exp": 1.0,
+  "damping": 0.0,
+  "bag_mass": 30.0,
+  "bag_length": 1.0,
+  "stop_distance": 0.1
+ }
+}

@@ -1,0 +1,274 @@
+{
+ "simulated": true,
+ "source": "placeholders",
+ "note": "Written by kinetica/tools/placeholders.py. parts: what each body in arm.toml is made of, without the fists. inertia: xx yy zz xy xz yz about the part's own centre. forearm: boxes round everything the elbow turns, in the forearm's frame (elbow axis, arm hanging). elbow: cylinders about the elbow's axis that turn with the upper arm",
+ "units": {
+  "mass": "kg",
+  "com": "m",
+  "inertia": "kg.m^2",
+  "low": "m",
+  "high": "m"
+ },
+ "parts": [
+  {
+   "name": "bracket_a",
+   "joint": "pitch",
+   "mass": 0.18,
+   "com": [
+    -0.068525,
+    -0.0052759,
+    0.0
+   ],
+   "inertia": [
+    0.000144175,
+    9.43412e-05,
+    0.000108324,
+    9.7577e-06,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "abduction_motor",
+   "joint": "pitch",
+   "mass": 1.1,
+   "com": [
+    0.0,
+    -0.01,
+    0.0
+   ],
+   "inertia": [
+    0.00121917,
+    0.00166375,
+    0.00121917,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "bracket_b",
+   "joint": "abduction",
+   "mass": 0.3,
+   "com": [
+    0.0,
+    0.0224799,
+    -0.0426599
+   ],
+   "inertia": [
+    0.000605199,
+    0.000643545,
+    0.000205171,
+    0.0,
+    0.0,
+    -0.0001068
+   ]
+  },
+  {
+   "name": "rotation_motor",
+   "joint": "abduction",
+   "mass": 1.1,
+   "com": [
+    0.0,
+    0.0,
+    -0.13
+   ],
+   "inertia": [
+    0.00121917,
+    0.00121917,
+    0.00166375,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "top_adapter",
+   "joint": "rotation",
+   "mass": 0.1,
+   "com": [
+    0.0,
+    0.0,
+    -0.17
+   ],
+   "inertia": [
+    5.0275e-05,
+    5.0275e-05,
+    9.68e-05,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "upper_extrusion",
+   "joint": "rotation",
+   "mass": 0.12,
+   "com": [
+    0.0,
+    0.0,
+    -0.2325
+   ],
+   "inertia": [
+    0.000208,
+    0.000208,
+    2.4e-05,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "elbow_mount",
+   "joint": "rotation",
+   "mass": 0.15,
+   "com": [
+    0.0,
+    0.0,
+    -0.2955
+   ],
+   "inertia": [
+    5.8825e-05,
+    7.3825e-05,
+    9.0625e-05,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "elbow_motor",
+   "joint": "rotation",
+   "mass": 1.1,
+   "com": [
+    0.0,
+    0.0,
+    -0.36
+   ],
+   "inertia": [
+    0.00166375,
+    0.00121917,
+    0.00121917,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "forearm_adapter",
+   "joint": "elbow",
+   "mass": 0.17,
+   "com": [
+    0.0344211,
+    0.0,
+    -0.0252709
+   ],
+   "inertia": [
+    0.000244265,
+    0.000237498,
+    7.33741e-05,
+    0.0,
+    -4.66892e-05,
+    0.0
+   ]
+  },
+  {
+   "name": "fore_extrusion",
+   "joint": "elbow",
+   "mass": 0.12,
+   "com": [
+    0.0,
+    0.0,
+    -0.16
+   ],
+   "inertia": [
+    0.00029668,
+    0.00029668,
+    1.536e-05,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "forearm": [
+  {
+   "name": "hub",
+   "fist": null,
+   "low": [
+    0.0325,
+    -0.0385,
+    -0.0385
+   ],
+   "high": [
+    0.0475,
+    0.0385,
+    0.0385
+   ]
+  },
+  {
+   "name": "socket",
+   "fist": null,
+   "low": [
+    -0.016,
+    -0.016,
+    -0.082
+   ],
+   "high": [
+    0.0475,
+    0.016,
+    0.0
+   ]
+  },
+  {
+   "name": "bar",
+   "fist": null,
+   "low": [
+    -0.016,
+    -0.016,
+    -0.245
+   ],
+   "high": [
+    0.016,
+    0.016,
+    -0.075
+   ]
+  },
+  {
+   "name": "wrist",
+   "fist": "plain",
+   "low": [
+    -0.03,
+    -0.03,
+    -0.27
+   ],
+   "high": [
+    0.03,
+    0.03,
+    -0.245
+   ]
+  },
+  {
+   "name": "wrist",
+   "fist": "gauntlet",
+   "low": [
+    -0.04,
+    -0.04,
+    -0.27
+   ],
+   "high": [
+    0.04,
+    0.04,
+    -0.245
+   ]
+  }
+ ],
+ "elbow": [
+  {
+   "name": "motor",
+   "radius": 0.055,
+   "from": -0.0325,
+   "to": 0.0325
+  }
+ ]
+}

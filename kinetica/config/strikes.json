@@ -1,0 +1,300 @@
+{
+ "note": "The punches. Joints in degrees: pitch, abduction, rotation, elbow bend, 0 is straight. path: line, the fist goes in a straight line (even: how far the joints rather keep in step), or arc, the joints go evenly from pull-back to impact. back: the pull-back pose. into, via: poses passed on the way into the pull-back and in the throw. hit: the pose at first touch, which is where the pad goes when it follows the punch, facing along normal. left: the bend the elbow keeps when the pad has stopped it. bend: the elbow bends it may land with at a pad that was moved. follow: how much of a change of the impact pose the pull-back moves along with, joint by joint. python -m kinetica.tools.film draws a sheet of each",
+ "source": "assumed",
+ "unit": "deg",
+ "punches": {
+  "press": {
+   "label": "Strike",
+   "group": "Basic",
+   "about": "Straight at the pad with everything, from wherever the arm is. Held down it keeps pushing"
+  },
+  "jab": {
+   "label": "Jab",
+   "group": "Head",
+   "about": "Quick and straight from guard, no pull-back, mostly elbow, and back at once",
+   "path": "line",
+   "back": null,
+   "hit": [
+    58,
+    0,
+    0,
+    54
+   ],
+   "left": 8,
+   "normal": [
+    0,
+    -1,
+    -0.15
+   ],
+   "bend": [
+    10,
+    125
+   ],
+   "follow": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "straight": {
+   "label": "Straight",
+   "group": "Head",
+   "about": "Elbow back behind the body first, then shoulder and elbow together in a straight line",
+   "path": "line",
+   "even": 0.24,
+   "back": [
+    -47,
+    0,
+    0,
+    137
+   ],
+   "hit": [
+    34,
+    0,
+    0,
+    68
+   ],
+   "left": 59,
+   "normal": [
+    0,
+    -1,
+    -0.1
+   ],
+   "bend": [
+    10,
+    125
+   ],
+   "follow": [
+    0,
+    0.4,
+    0.4,
+    0
+   ]
+  },
+  "hook": {
+   "label": "Hook",
+   "group": "Head",
+   "about": "Arm out and back, then a level arc into the side of the target. Shoulder led, the elbow stays bent",
+   "path": "arc",
+   "into": [
+    [
+     55,
+     88,
+     60,
+     125
+    ]
+   ],
+   "back": [
+    87,
+    111,
+    65,
+    104
+   ],
+   "hit": [
+    94,
+    20,
+    86,
+    86
+   ],
+   "normal": [
+    1,
+    0.05,
+    0
+   ],
+   "bend": [
+    40,
+    125
+   ],
+   "follow": [
+    0.6,
+    0.3,
+    0.3,
+    0.6
+   ]
+  },
+  "uppercut": {
+   "label": "Uppercut",
+   "group": "Head",
+   "about": "Shoulder back and the fist down, then up into the chin from below with the elbow bent",
+   "path": "arc",
+   "back": [
+    -71,
+    0,
+    0,
+    58
+   ],
+   "hit": [
+    62,
+    0,
+    0,
+    87
+   ],
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "bend": [
+    40,
+    125
+   ],
+   "follow": [
+    0.4,
+    0.6,
+    0.6,
+    0.6
+   ]
+  },
+  "overhand": {
+   "label": "Overhand",
+   "group": "Head",
+   "about": "Elbow out and up, then over the top, down and across onto the target",
+   "path": "arc",
+   "into": [
+    [
+     50,
+     80,
+     15,
+     125
+    ]
+   ],
+   "back": [
+    94,
+    134,
+    -7,
+    124
+   ],
+   "via": [
+    [
+     99,
+     69,
+     67,
+     105
+    ]
+   ],
+   "hit": [
+    86,
+    29,
+    88,
+    58
+   ],
+   "normal": [
+    0.25,
+    -0.79,
+    0.48
+   ],
+   "bend": [
+    25,
+    110
+   ],
+   "follow": [
+    0.6,
+    0.4,
+    0.4,
+    0.5
+   ]
+  },
+  "body": {
+   "label": "Body straight",
+   "group": "Body",
+   "about": "The straight, aimed low",
+   "path": "line",
+   "even": 0.21,
+   "back": [
+    -47,
+    0,
+    0,
+    137
+   ],
+   "hit": [
+    24,
+    0,
+    0,
+    68
+   ],
+   "left": 36,
+   "normal": [
+    0,
+    -1,
+    0.15
+   ],
+   "bend": [
+    10,
+    125
+   ],
+   "follow": [
+    0,
+    0.4,
+    0.4,
+    0
+   ]
+  },
+  "bodyhook": {
+   "label": "Body hook",
+   "group": "Body",
+   "about": "Between hook and uppercut: the elbow at the ribs, then inwards and up at 45 degrees",
+   "path": "arc",
+   "back": [
+    -33,
+    30,
+    -43,
+    64
+   ],
+   "hit": [
+    37,
+    -31,
+    29,
+    86
+   ],
+   "normal": [
+    0.7,
+    0,
+    -0.7
+   ],
+   "bend": [
+    40,
+    130
+   ],
+   "follow": [
+    0.5,
+    0.4,
+    0.4,
+    0.5
+   ]
+  },
+  "hammer": {
+   "label": "Hammer fist",
+   "group": "Other",
+   "about": "Fist raised, then chopped down with its bottom side",
+   "path": "arc",
+   "back": [
+    141,
+    0,
+    0,
+    137
+   ],
+   "hit": [
+    59,
+    0,
+    0,
+    30
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "bend": [
+    5,
+    110
+   ],
+   "follow": [
+    0.6,
+    0.5,
+    0.5,
+    0.4
+   ]
+  }
+ }
+}

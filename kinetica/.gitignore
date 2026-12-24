@@ -1,0 +1,6 @@
+runs/
+user/
+hits/
+__pycache__/
+# the repository ignores every build folder; this one is a library
+!web/vendor/three/build/

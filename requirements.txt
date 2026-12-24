@@ -1,0 +1,9 @@
+mujoco>=3.2
+numpy
+scipy
+fastapi
+uvicorn
+httpx
+pywebview
+pytest
+websockets
